@@ -516,21 +516,8 @@ h5 {
   z-index: 10;
   position: relative;
   padding-inline: 20px;
-  padding-top: 44px;
+  padding-top: 50px;
   color: $cWhite;
-
-  &__inner {
-    max-width: 588px;
-    margin: 0px auto;
-    
-    @include mq(lg) {
-      max-width: 840px;
-    }
-  }
-
-  &__top {
-    margin-bottom: 36px;
-  }
 
   &__nav {
     text-transform: uppercase;
@@ -548,33 +535,10 @@ h5 {
   &__logo {
     width: 108px;
     margin: 0 auto;
-    margin-bottom: 72px;
 
     @include mq(lg) {
       width: 214px;
     }
-  }
-
-  &__ul {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    row-gap: 22px;
-
-    @include mq(lg) {
-      gap: 38px;
-    }
-  }
-
-  &__bottom {
-    margin-bottom: 18px;
-    font-size: 14px;
-  }
-
-  &__copy {
-    text-align: center;
-    padding-bottom: 10px;
-    font-size: 12px;
   }
 }
 

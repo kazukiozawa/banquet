@@ -160,7 +160,7 @@ p {
     margin: 0 auto;
 
     @include mq(md) {
-      width: 562px;
+      max-width: 562px;
     }
   }
 

@@ -51,6 +51,22 @@
 .btn:hover svg {
   fill: #ffffff;
 }
+.btn:hover.mobile-menu__btn .borders-wrap span {
+  background-color: #ffffff;
+}
+.btn-reverse {
+  background-color: #0C5C35;
+  color: #ffffff;
+}
+.btn-reverse::before {
+  background-color: #ffffff;
+}
+.btn-reverse:hover {
+  color: #0C5C35;
+}
+.btn-reverse:hover svg {
+  fill: #0C5C35;
+}
 
 .swiper__btns {
   display: flex;
@@ -384,6 +400,7 @@ h5 {
   height: 2px;
   width: 24px;
   background-color: #0C5C35;
+  transition: background-color 0.3s ease 0.3s;
 }
 .mobile-menu__btn .borders-wrap span + span {
   margin-top: 4px;
@@ -483,7 +500,7 @@ h5 {
 .reserve__tel-btn {
   position: relative;
   border: none;
-  transition: transform 0.3s ease;
+  transition: background-color 0.3s ease 0.3s;
   margin: 0 auto;
   width: 100%;
   max-width: 248px;
@@ -494,6 +511,7 @@ h5 {
   color: #ffffff;
   overflow: hidden;
   isolation: isolate;
+  border: 2px solid #0C5C35;
 }
 @media screen and (min-width: 960px) {
   .reserve__tel-btn {
@@ -545,30 +563,56 @@ h5 {
 }
 @media screen and (min-width: 960px) {
   .footer__inner {
-    max-width: 840px;
+    max-width: 1080px;
   }
 }
 .footer__top {
   margin-bottom: 36px;
 }
+@media screen and (min-width: 960px) {
+  .footer__top {
+    display: flex;
+    height: 624px;
+    max-width: 1080px;
+    margin: 0;
+  }
+}
+.footer__logo {
+  flex: 1;
+}
+.footer__logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 .footer__nav {
+  flex: 1;
   text-transform: uppercase;
   font-family: "Roboto Condensed", sans-serif;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.05em;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
 }
 .footer__nav a {
   color: #ffffff;
 }
 .footer__logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footer__logo-img {
   width: 108px;
   margin: 0 auto;
   margin-bottom: 72px;
 }
 @media screen and (min-width: 960px) {
-  .footer__logo {
+  .footer__logo-img {
     width: 214px;
+    margin-bottom: 0;
   }
 }
 .footer__ul {
@@ -586,14 +630,26 @@ h5 {
   margin-bottom: 18px;
   font-size: 14px;
 }
+@media screen and (min-width: 960px) {
+  .footer__bottom {
+    font-size: 16px;
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+  }
+}
 .footer__copy {
   text-align: center;
   padding-bottom: 10px;
   font-size: 12px;
 }
-
-.mobile__menu-container {
-  display: none;
+.footer__btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: #ffffff;
+  background-color: #0C5C35;
+  border: 2px solid #ffffff;
 }
 
 .appear.up .item {
@@ -798,7 +854,7 @@ p, .acc__info {
 }
 @media screen and (min-width: 600px) {
   .about__consept {
-    width: 562px;
+    max-width: 562px;
   }
 }
 .about__scene {

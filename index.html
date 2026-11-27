@@ -79,7 +79,7 @@
               </ul>
             </nav>
             <div class="header__btn-wrap">
-              <a class="btn header__btn-reserve" id="reserve-btn">
+              <a class="btn btn-reverse header__btn-reserve" id="reserve-btn">
                 RESERVATION
               </a>
               <div class="btn mobile-menu__btn" id="menu-btn">
@@ -381,7 +381,7 @@
               </div>
               <p class="reserve__tel-hours">受付時間: 11:00 - 22:00</p>
 
-              <a href="" class="btn reserve__tel-btn">
+              <a href="" class="btn btn-reverse reserve__tel-btn">
                 <svg class="reserve__tel-btn-img" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
                   viewBox="0 0 24 24" fill="#fff" stroke="none">
                   <path
@@ -412,7 +412,10 @@
       <footer class="footer">
         <div class="footer__inner">
           <div class="footer__top">
-            <img class='footer__logo' src="images/logo-white.png" alt="">
+            <div class="footer__logo">
+              <img class='footer__logo-img' src="images/logo-white.png" alt="">
+            </div>
+
             <nav class="footer__nav">
               <ul class="footer__ul">
                 <li class="footer__li">
@@ -437,15 +440,10 @@
 
           </div>
           <div class="footer__bottom">
-            <div class="fotter__info">
-              <p>〒894-0032 鹿児島県奄美市名瀬柳町11-32</p>
-              <p>Tel 080-1732-1010</p>
-            </div>
+            <p>〒894-0032 鹿児島県奄美市名瀬柳町11-32</p>
+            <p>Tel 080-1732-1010</p>
+
           </div>
-          <!-- <a href="#top" class="footer__topbtn">
-            <span class="footer__topbtn-arrow bent-arrow"></span>
-            <span class="footer__topbtn-str">TOP</span>
-          </a> -->
           <div class="footer__copy-wrap">
             <small>
               <p class="footer__copy">
@@ -454,6 +452,10 @@
             </small>
           </div>
         </div>
+        <a href="#top" class="btn btn-reverse footer__btn">
+          <span class="footer__topbtn-str">TOP ↑</span>
+          <span class="footer__topbtn-arrow bent-arrow"></span>
+        </a>
       </footer>
     </div>
     <!-- <div id="mobile-menu__container">
