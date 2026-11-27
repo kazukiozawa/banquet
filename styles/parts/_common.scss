@@ -319,6 +319,7 @@ h5 {
         height: 2px;
         width: 24px;
         background-color: $cMain;
+        transition: background-color 0.3s ease 0.3s;
 
         & + span {
           margin-top: 4px;
@@ -426,7 +427,7 @@ h5 {
     &-btn {
       position: relative;
       border: none;
-      transition: transform 0.3s ease;
+      transition: background-color 0.3s ease 0.3s;
 
       margin: 0 auto;
       width: 100%;
@@ -438,39 +439,11 @@ h5 {
       color: $cWhite;
       overflow: hidden;
       isolation: isolate;
+      border: 2px solid $cMain;
 
       @include mq(lg) {
         display: none;
       }
-
-      // &::before {
-      //   content: "";
-      //   position: absolute;
-      //   z-index: -1;
-
-      //   width: 180%;
-      //   height: 220%;
-      //   left: -40%;
-      //   top: 110%;
-
-      //   filter: blur(2px);
-      //   background-color: #527B60;
-      //   border-radius: 43% 57% 52% 48% / 48% 44% 56% 52%;
-
-      //   transform: rotate(-12deg);
-
-      //   transition:
-      //     top 0.8s cubic-bezier(.22, 1, .36, 1),
-      //     border-radius 0.8s ease;
-      // }
-
-      // &:hover {
-
-      //   &::before {
-      //     top: -66%;
-      //     border-radius: 55% 45% 42% 58% / 55% 48% 52% 45%;
-      //   }
-      // }
 
       &-img {
         width: 20px;
@@ -516,15 +489,53 @@ h5 {
   z-index: 10;
   position: relative;
   padding-inline: 20px;
-  padding-top: 50px;
+  padding-top: 44px;
   color: $cWhite;
 
+  @include mq(lg) {
+    // height: 100vh;
+  }
+
+  &__inner {
+    max-width: 588px;
+    margin: 0px auto;
+    
+    @include mq(lg) {
+      max-width: 1080px;
+    }
+  }
+
+  &__top {
+    margin-bottom: 36px;
+
+    @include mq(lg) {
+      display: flex;
+      height: 624px;
+      max-width : 1080px;
+      margin: 0;
+      
+    }
+  }
+
+  &__logo {
+    flex: 1;
+    &-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  
   &__nav {
+    flex: 1;
     text-transform: uppercase;
     font-family: "Roboto Condensed", sans-serif;
     font-size: 15px;
     font-weight: 500;
     letter-spacing: 0.05em;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
 
     & a {
       color: $cWhite;
@@ -533,15 +544,64 @@ h5 {
   }
 
   &__logo {
-    width: 108px;
-    margin: 0 auto;
+    display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    &-img {
+      width: 108px;
+      margin: 0 auto;
+      margin-bottom: 72px;
+  
+      @include mq(lg) {
+        width: 214px;
+        margin-bottom: 0;
+      }
+
+    }
+  }
+
+  &__ul {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    row-gap: 22px;
 
     @include mq(lg) {
-      width: 214px;
+      gap: 38px;
     }
+  }
+
+  &__bottom {
+    margin-bottom: 18px;
+    font-size: 14px;
+  
+    @include mq(lg) {
+      font-size: 16px;
+  
+      display: flex;
+      gap:28px;
+      justify-content: center;
+    }
+
+  }
+
+  &__copy {
+    text-align: center;
+    padding-bottom: 10px;
+    font-size: 12px;
+  }
+
+  &__btn {
+    position: absolute;
+    bottom : 20px;
+    right: 20px;
+    color: $cWhite;
+    background-color: $cMain;
+    border: 2px solid $cWhite;
   }
 }
 
-.mobile__menu-container {
-  display: none;
-}
+// .mobile__menu-container {
+//   display: none;
+// }
