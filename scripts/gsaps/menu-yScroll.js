@@ -112,13 +112,6 @@ menuMM.add('(min-width: 960px)', () => {
   const listEl = document.querySelector('.menu__carte-list');
   const firstItem = listEl.firstElementChild;
 
-
-  // const setPaddingLeft = () => {
-  //   listEl.style.paddingLeft =
-  //     `${(document.documentElement.clientWidth - firstItem.offsetWidth) / 2}px`;
-  // };
-
-  // setPaddingLeft();  
   const setPaddingLeft = () => {
     const viewportWidth = document.documentElement.clientWidth;
     const itemWidth = firstItem.getBoundingClientRect().width;

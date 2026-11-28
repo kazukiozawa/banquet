@@ -10,7 +10,6 @@ body {
   letter-spacing: 0.05rem;
 }
 
-
 a {
   text-decoration: none;
   color: $cBlack;
@@ -22,11 +21,10 @@ p {
   //??
   letter-spacing: 0.05em;
 
-  @include mq (lg){
+  @include mq(lg) {
     font-size: 17px;
     line-height: 34px;
   }
-
 }
 
 h1,
@@ -128,10 +126,12 @@ h5 {
   display: inline-block;
   font-size: 40px;
   font-weight: 400;
-  font-family: 'Roboto Condensed', sans-serif;
+  font-family: "Roboto Condensed", sans-serif;
   text-align: center;
-  line-height: .7;
+  line-height: 1;
   letter-spacing: 0.03em;
+  text-transform: uppercase;
+  mix-blend-mode: multiply;
 
   @include mq(lg) {
     font-size: 48px;
@@ -147,17 +147,21 @@ h5 {
     margin-left: -10px;
     --mask-position: 0%;
 
-    mask-image: linear-gradient(to right,
-        #000 0%,
-        #000 var(--mask-position),
-        transparent var(--mask-position),
-        transparent 100%);
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 var(--mask-position),
+      transparent var(--mask-position),
+      transparent 100%
+    );
 
-    -webkit-mask-image: linear-gradient(to right,
-        #000 0%,
-        #000 var(--mask-position),
-        transparent var(--mask-position),
-        transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 var(--mask-position),
+      transparent var(--mask-position),
+      transparent 100%
+    );
   }
 
   // &__container {
@@ -165,7 +169,6 @@ h5 {
   //   flex-direction: column;
   //   justify-content: center;
   // }
-
 }
 
 .sub-title {
@@ -206,22 +209,18 @@ h5 {
   font-weight: 500;
   letter-spacing: 0.05em;
 
-  @include mq(lg){
+  @include mq(lg) {
     height: 100px;
   }
 
   &.triggered {
     .header__logo-main {
-      // display: block; 
+      // display: block;
       opacity: 1;
       transform: translate(0);
       transition-delay: 1.6s;
-
     }
-
-    
   }
-
 
   &__logo-main {
     // display: none;
@@ -231,7 +230,9 @@ h5 {
     // display: none;
     opacity: 0;
     transform: translateY(6%);
-    transition: transform 0.8s, opacity 0.8s;
+    transition:
+      transform 0.8s,
+      opacity 0.8s;
     transition-delay: 0.2s;
   }
 
@@ -244,11 +245,10 @@ h5 {
     margin-right: 20px;
     margin-left: 20px;
 
-    @include mq(xl){
+    @include mq(xl) {
       height: 100px;
       margin: 0 auto;
       padding-inline: clamp(20px, calc((100vw - 1200px) / 2), 196px);
-
     }
   }
 
@@ -257,12 +257,10 @@ h5 {
     display: flex;
     height: 100%;
     align-items: center;
-
   }
 
   &__btn-wrap {
     display: flex;
-
   }
 
   &__nav {
@@ -271,7 +269,6 @@ h5 {
     @include mq(lg) {
       display: block;
     }
-
   }
 
   &__ul {
@@ -296,19 +293,18 @@ h5 {
     color: $cWhite;
     margin-right: 8px;
 
-    @include mq(lg){
+    @include mq(lg) {
       margin-right: 0;
     }
   }
 }
 
-
 .main {
-  margin-top: $headerHeight;
+  // margin-top: $headerHeight;
 
-  @include mq(lg){
-    margin-top: 0;
-  }
+  // @include mq(lg){
+  //   margin-top: 0;
+  // }
 }
 
 .mobile-menu {
@@ -323,15 +319,305 @@ h5 {
         height: 2px;
         width: 24px;
         background-color: $cMain;
+        transition: background-color 0.3s ease 0.3s;
 
-        &+span {
+        & + span {
           margin-top: 4px;
         }
+      }
+    }
+  }
+}
 
+.reserve {
+  top: 0;
+  position: fixed;
+  opacity: 0;
+  z-index: 5;
+  background-image: url("../images/reserveBg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+
+  &.inview {
+    opacity: 1;
+  }
+
+  &__inner {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 2px;
+    box-shadow: 2px 5px 5px rgba(12, 7, 0, 0.4);
+    transition: opacity .8s ease-in-out .3s, transform .8s ease-in-out .3s;
+    transform:translateY(12%);
+    opacity: 0;
+
+    @include mq(md) {
+      max-width: 588px;
+    }
+
+    @include mq(lg) {
+      max-width: 618px;
+    }
+
+    & .main-title {
+      margin-bottom: 52px;
+
+      @include mq(lg) {
+        margin-bottom: 72px;
+      }
+    }
+
+    &.inview {
+      transform: translate(0);
+      opacity: 1;
+    }
+  }
+
+  &__papertest {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  &__discript {
+    margin-bottom: 12px;
+  }
+
+  &__tel {
+    background-color: #ede5db;
+    mix-blend-mode: multiply;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    max-width: 424px;
+
+    &-header {
+      display: flex;
+      justify-content: center;
+    }
+
+    &-hours {
+      margin-bottom: 4px;
+    }
+
+    &-img {
+      width: 32px;
+      margin-right: 12px;
+      padding-top: 12px;
+      transform: rotate(14deg);
+      fill: $cMain;
+    }
+
+    &-num {
+      font-size: 32px;
+      color: $cMain;
+      line-height: 1;
+
+      @include mq(lg) {
+        font-size: 48px;
+      }
+    }
+
+    &-btn {
+      position: relative;
+      border: none;
+      transition: background-color 0.3s ease 0.3s;
+
+      margin: 0 auto;
+      width: 100%;
+      max-width: 248px;
+      height: 48px;
+      border-radius: 24px 24px;
+      margin: 0 auto;
+      background-color: $cMain;
+      color: $cWhite;
+      overflow: hidden;
+      isolation: isolate;
+      border: 2px solid $cMain;
+
+      @include mq(lg) {
+        display: none;
+      }
+
+      &-img {
+        width: 20px;
+        transform: rotate(14deg);
+        margin-right: 10px;
+      }
+    }
+  }
+
+  &__sns {
+    border: 1.5px solid #5c5c5c;
+
+    border-radius: 12px;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 424px;
+
+    &-btn {
+      width: 100%;
+      max-width: 248px;
+      height: 48px;
+      border-radius: 24px 24px;
+      margin: 0 auto;
+      color: $cMain;
+
+      &-img {
+        width: 20px;
+        margin-right: 10px;
+        stroke: none;
+        fill: $cMain;
+        transition: fill 0.3s ease 0.3s;
+      }
+    }
+
+    &-discript {
+      margin-bottom: 10px;
+    }
+  }
+}
+
+.footer {
+  background-color: $cMain;
+  z-index: 10;
+  position: relative;
+  padding-inline: 20px;
+  padding-top: 44px;
+  color: $cWhite;
+
+  @include mq(lg) {
+    // height: 100vh;
+  }
+
+  &__inner {
+    max-width: 588px;
+    margin: 0px auto;
+    
+    @include mq(lg) {
+      max-width: 1080px;
+    }
+  }
+
+  &__top {
+    margin-bottom: 36px;
+
+    @include mq(lg) {
+      display: flex;
+      height: 624px;
+      max-width : 1080px;
+      margin: 0;
+      
+    }
+  }
+
+  &__logo {
+    flex: 1;
+    &-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+  
+  &__nav {
+    flex: 1;
+    text-transform: uppercase;
+    font-family: "Roboto Condensed", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    & a {
+      color: $cWhite;
+
+    }
+  }
+
+  &__logo {
+    display: flex;
+      justify-content: center;
+      align-items: center;
+    
+    &-img {
+      width: 108px;
+      margin: 0 auto;
+      margin-bottom: 72px;
+  
+      @include mq(lg) {
+        width: 214px;
+        margin-bottom: 0;
       }
 
     }
+  }
 
+  &__ul {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    row-gap: 22px;
+
+    @include mq(lg) {
+      gap: 38px;
+    }
+  }
+
+  &__bottom {
+    margin-bottom: 18px;
+    font-size: 14px;
+  
+    @include mq(lg) {
+      font-size: 16px;
+  
+      display: flex;
+      gap:28px;
+      justify-content: center;
+    }
 
   }
+
+  &__copy {
+    text-align: center;
+    padding-bottom: 10px;
+    font-size: 12px;
+  }
+
+  &__btn {
+    position: absolute;
+    bottom : 20px;
+    right: 20px;
+    color: $cWhite;
+    background-color: $cMain;
+    border: 2px solid $cWhite;
+  }
+
+  & .reserve-trigger {
+    position: absolute;
+    top: -50vh;
+    left: 0;
+    width: 100%;
+    height: 14px;
+  }
 }
+
+// .mobile__menu-container {
+//   display: none;
+// }
