@@ -660,10 +660,10 @@ h5 {
 }
 .footer .reserve-trigger {
   position: absolute;
-  top: -1px;
+  top: -50vh;
   left: 0;
   width: 100%;
-  height: 1px;
+  height: 14px;
 }
 
 .appear.up .item {
@@ -1638,7 +1638,7 @@ p, .acc__info {
 }
 .marquee .reserve-trigger {
   position: absolute;
-  bottom: -1px;
+  bottom: -50vh;
   left: 0;
   width: 100%;
   height: 10px;
