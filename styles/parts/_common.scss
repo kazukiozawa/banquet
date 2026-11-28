@@ -356,6 +356,9 @@ h5 {
     padding: 40px 20px;
     border-radius: 2px;
     box-shadow: 2px 5px 5px rgba(12, 7, 0, 0.4);
+    transition: opacity .8s ease-in-out .3s, transform .8s ease-in-out .3s;
+    transform:translateY(12%);
+    opacity: 0;
 
     @include mq(md) {
       max-width: 588px;
@@ -371,6 +374,11 @@ h5 {
       @include mq(lg) {
         margin-bottom: 72px;
       }
+    }
+
+    &.inview {
+      transform: translate(0);
+      opacity: 1;
     }
   }
 
@@ -599,6 +607,24 @@ h5 {
     color: $cWhite;
     background-color: $cMain;
     border: 2px solid $cWhite;
+  }
+
+  & .reserve-trigger {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+
+    // @include mq(md){
+    //   top: -210px;
+    // }
+    // @include mq(lg){
+    //   top: -220px;
+    // }
+    // @include mq(xl){
+    //   top: -350px;
+    // }
   }
 }
 

@@ -9,6 +9,8 @@ class Main {
         this.about = document.querySelector(".about");
         this.menu = document.querySelector(".menu");
         this.reserve = document.querySelector(".reserve");
+        this.reserveInner = document.querySelector(".reserve__inner");
+        this.menuIntro = document.querySelector(".menu__intro");
         this.#init();
         this.marquee = new Marquee();
 
@@ -32,11 +34,14 @@ class Main {
             // new ScrollObserver('.about', this.#inviewAnimation, {rootMargin: "-15%"}),
             // new ScrollObserver('.main-title', this.#textAnimation, {rootMargin: "-20%"}),
             // new ScrollObserver('.vision__row', this.#visionAnimation , {rootMargin: "-20%", once: true}),
+            new ScrollObserver('.marquee .reserve-trigger', this.#reserveAnimation.bind(this), { rootMargin: "-20% 0px -70% 0px",}),
+            new ScrollObserver('.footer .reserve-trigger', this.#reserveAnimation.bind(this), { rootMargin: "-70% 0px -20% 0px",}),
             new ScrollObserver('.nav-trigger', this.#navAnimation.bind(this), { once: false }),
             new ScrollObserver('.main-title__line', this.#aboutLineAnimation),
             new ScrollObserver('.marquee', this.#marqueeAnimation.bind(this), { once: false }),
             new ScrollObserver('.menu', this.#reserveON.bind(this), { once: false }),
             new ScrollObserver('.about', this.#reserveOff.bind(this), { once: false }),
+            new ScrollObserver('.menu__descript', this.#menuImgAnimation.bind(this), { rootMargin: "0px 0px -20% 0px"}),
         )
         this.#aboutLineAnimation();
 
@@ -137,6 +142,18 @@ class Main {
     #reserveOff(el, inview) {
         if (inview) {
             this.reserve.classList.remove("inview");
+        }
+    }
+
+    #reserveAnimation(el ,inview){
+        if(inview && !this.reserveInner.classList.contains("inview")){
+            this.reserveInner.classList.add("inview");
+        }
+    }
+
+    #menuImgAnimation(el, inview) {
+        if (inview) {
+            this.menuIntro.classList.add("inview");
         }
     }
 }

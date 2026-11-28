@@ -307,6 +307,23 @@ p {
     max-height: 1024px;
     position: relative;
 
+    &.inview {
+      & .deco-flower {
+       filter: none;
+        opacity: 1;
+      }
+
+      & .deco-fruit {
+       filter: none;
+        opacity: 1;
+      }
+
+      & .deco-fish {
+       filter: none;
+        opacity: 1;
+      }
+    }
+
     @include mq(lg) {
       height: 118vh;
       max-height: none;
@@ -316,28 +333,26 @@ p {
       height: 100vh;
     }
 
-    & img {
-      position: absolute;
-    }
-
     & .deco-flower {
       top: 0;
       left: 0;
       width: 314px;
     }
-
+    
     & .deco-fruit {
       top: 0;
       right: -10px;
       width: 148px;
       filter: blur(2px);
+      transition-delay: 0.4s;
     }
-
+    
     & .deco-fish {
       top: 62%;
       right: -20px;
       width: 348px;
       transform: rotate(15deg);
+      transition-delay: 0.8s;
     }
 
     @include mq(sm) {
@@ -393,6 +408,13 @@ p {
         max-width: 724px;
       }
     }
+  }
+
+  &__img {
+    transition: filter 1s, opacity 1s;
+    position: absolute;
+    filter: grayscale(80%) blur(11px);
+    opacity: 0;
   }
 
   &__title {
@@ -851,7 +873,7 @@ p {
   &__info {
     max-width: 588px;
     margin: 0 auto;
-    
+
     @include mq(lg) {
       max-width: 840px;
     }
@@ -882,6 +904,7 @@ p {
       }
     }
   }
+
 }
 
 .marquee {
@@ -973,5 +996,13 @@ p {
         height: 280px;
       }
     }
+  }
+
+  & .reserve-trigger {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 10px;
   }
 }
