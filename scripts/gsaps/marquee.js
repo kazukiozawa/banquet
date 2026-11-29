@@ -6,46 +6,47 @@ class Marquee {
 
         if (!this.marquee || !this.track || !this.group) return;
 
-        this.tween = null;
-
         this.#setupMarquee();
+        this.viewportWidth = window.innerWidth;
+        this.onResize = () => {
+            if (window.innerWidth === this.viewportWidth) return;
+            this.viewportWidth = window.innerWidth;
+            this.#setupMarquee();
+        };
+        window.addEventListener('resize', this.onResize);
     }
 
     #setupMarquee() {
-        // 既存の複製グループを削除
         this.track.querySelectorAll('.marquee__group:not(:first-child)')
             .forEach(clone => clone.remove());
 
-        gsap.set(this.track, { x: 0 });
+        this.track.style.animation = 'none';
+        this.track.style.transform = 'none';
 
-        const groupWidth = this.group.offsetWidth;
+        const groupWidth = this.group.getBoundingClientRect().width;
+        if (groupWidth <= 0) return;
 
-        // 表示領域を埋めるまでグループを複製
         while (this.track.scrollWidth < this.marquee.clientWidth + groupWidth) {
             const clone = this.group.cloneNode(true);
             clone.setAttribute('aria-hidden', 'true');
             this.track.appendChild(clone);
         }
 
-        // GSAPアニメーション
-        this.tween = gsap.to(this.track, {
-            x: -groupWidth,
-            duration: 30,
-            ease: 'none',
-            repeat: -1,
-            paused: true,
-        });
+        this.track.style.setProperty('--marquee-shift', `${groupWidth}px`);
+        this.track.style.animation = '';
+        this.track.style.transform = '';
     }
 
     play() {
-        this.tween?.play();
+        this.track?.style.setProperty('animation-play-state', 'running');
     }
 
     pause() {
-        this.tween?.pause();
+        this.track?.style.setProperty('animation-play-state', 'paused');
     }
 
     destroy() {
-        this.tween?.kill();
+        window.removeEventListener('resize', this.onResize);
+        this.track?.style.removeProperty('animation-play-state');
     }
 }

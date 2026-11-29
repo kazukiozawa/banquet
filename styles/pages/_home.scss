@@ -180,6 +180,7 @@ p {
       & img {
         position: absolute;
         z-index: 20;
+        border-radius: 1px;
       }
     }
 
@@ -434,6 +435,9 @@ p {
         top: clamp(80px, 10vh, 120px);
         left: $lgMargin;
       }
+      @include mq(xl){
+        left: 16%;
+      }
     }
 
     &-sub {
@@ -516,6 +520,11 @@ p {
       display: flex;
       flex-direction: column;
       justify-content: center;
+      // width: 1270px;
+      // margin: 0 auto;
+    }
+
+    @include mq(xl) {
     }
 
     &-list {
@@ -645,6 +654,9 @@ p {
       @include mq(lg) {
         justify-content: end;
         padding-right: $lgMargin;
+      }
+      @include mq(xl){
+        padding-right: calc((100vw - 1280px) / 2)
       }
     }
 
@@ -868,6 +880,7 @@ p {
     height: 420px;
     width: 100%;
     margin-bottom: 80px;
+    pointer-events: none;
   }
 
   &__info {
@@ -909,7 +922,7 @@ p {
 
 .marquee {
   width: 100%;
-  overflow: hidden;
+  overflow: clip;
   background-color: #fbf7f0;
   position: relative;
   z-index: 10;
@@ -925,6 +938,9 @@ p {
   &__track {
     display: flex;
     width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
   }
 
   &__group {
@@ -1004,5 +1020,21 @@ p {
     left: 0;
     width: 100%;
     height: 10px;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(calc(-1 * var(--marquee-shift, 0px)), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
   }
 }
