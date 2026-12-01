@@ -270,7 +270,7 @@ p {
       top: 73%;
       padding: 0 5%;
       color: $cWhite;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
       text-align: center;
       max-width: 580px;
       width: 100%;
@@ -530,65 +530,67 @@ p {
     &-list {
       display: flex;
       flex-direction: column;
-      padding-bottom: 44px;
       gap: 72px;
 
       @include mq(lg) {
         flex-direction: row;
-        padding-bottom: 78px;
-        padding-top: clamp(80px, 33vh, 300px);
+        padding-top: clamp(80px, 38vh, 340px);
       }
 
       @include mq(xxl) {
-        padding-top: 78px;
+        // padding-top: 250px;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
       }
     }
 
-    &-item {
-      position: relative;
-      margin: 0 auto;
-      flex-shrink: 0;
+      &-item {
+        position: relative;
+        margin: 0 auto;
+        flex-shrink: 0;
 
-      & + .menu__carte-list {
-        margin-top: 68px;
+        & + .menu__carte-list {
+          margin-top: 68px;
+
+          @include mq(lg) {
+            margin-top: 0;
+          }
+        }
+
+        @include mq(md) {
+          max-width: 350px;
+        }
 
         @include mq(lg) {
           margin-top: 0;
+          max-width: none;
+          width: min(32vw, 368px);
+          max-width: 368px;
+        }
+
+        @include mq(xl) {
+          width: min(39vw, 368px);
+          // width: 368px;
+        }
+        
+        @include mq(xxl) {
+          max-width: 468px;
+          width: 468px;
+        }
+
+        &:nth-child(2) {
+          .menu__carte-category {
+            background-color: #019d91;
+          }
+        }
+
+        &:nth-child(3) {
+          .menu__carte-category {
+            background-color: #bc9393;
+          }
         }
       }
-
-      @include mq(md) {
-        max-width: 350px;
-      }
-
-      @include mq(lg) {
-        margin-top: 0;
-        max-width: none;
-        width: min(32vw, 368px);
-        max-width: 368px;
-      }
-
-      @include mq(xl) {
-        width: min(39vw, 468px);
-        max-width: 468px;
-      }
-
-      @include mq(xxl) {
-        width: 468px;
-      }
-
-      &:nth-child(2) {
-        .menu__carte-category {
-          background-color: #019d91;
-        }
-      }
-
-      &:nth-child(3) {
-        .menu__carte-category {
-          background-color: #bc9393;
-        }
-      }
-    }
 
     &-category {
       position: absolute;
@@ -633,15 +635,16 @@ p {
       font-size: 18px;
       font-weight: 500;
 
-      @include mq(lg) {
+      @include mq(xxl) {
         font-size: 24px;
       }
     }
 
     &-descript {
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.6;
 
-      @include mq(lg) {
+      @include mq(xxl) {
         font-size: 17px;
       }
     }
@@ -650,13 +653,16 @@ p {
       width: 100%;
       display: flex;
       justify-content: center;
+      padding-top: 44px;
 
       @include mq(lg) {
         justify-content: end;
         padding-right: $lgMargin;
+        padding-top: 78px;
       }
       @include mq(xl){
-        padding-right: calc((100vw - 1280px) / 2)
+        // padding-right: calc((100vw - 1280px) / 2);
+        padding-right: max(20px, calc((100vw - 1280px) / 2));
       }
     }
 

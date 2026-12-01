@@ -348,7 +348,7 @@ h5 {
   .header__inner {
     height: 100px;
     margin: 0 auto;
-    padding-inline: clamp(20px, (100vw - 1200px) / 2, 196px);
+    padding-inline: clamp(20px, (100vw - 1280px) / 2, 196px);
   }
 }
 .header__right {
@@ -960,7 +960,7 @@ p, .acc__info {
   top: 73%;
   padding: 0 5%;
   color: #ffffff;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
   text-align: center;
   max-width: 580px;
   width: 100%;
@@ -1190,19 +1190,19 @@ p, .acc__info {
 .menu__carte-list {
   display: flex;
   flex-direction: column;
-  padding-bottom: 44px;
   gap: 72px;
 }
 @media screen and (min-width: 960px) {
   .menu__carte-list {
     flex-direction: row;
-    padding-bottom: 78px;
-    padding-top: clamp(80px, 33vh, 300px);
+    padding-top: clamp(80px, 38vh, 340px);
   }
 }
 @media screen and (min-width: 1400px) {
   .menu__carte-list {
-    padding-top: 78px;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
   }
 }
 .menu__carte-item {
@@ -1233,12 +1233,12 @@ p, .acc__info {
 }
 @media screen and (min-width: 1280px) {
   .menu__carte-item {
-    width: min(39vw, 468px);
-    max-width: 468px;
+    width: min(39vw, 368px);
   }
 }
 @media screen and (min-width: 1400px) {
   .menu__carte-item {
+    max-width: 468px;
     width: 468px;
   }
 }
@@ -1286,15 +1286,16 @@ p, .acc__info {
   font-size: 18px;
   font-weight: 500;
 }
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 1400px) {
   .menu__carte-name {
     font-size: 24px;
   }
 }
 .menu__carte-descript {
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.6;
 }
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 1400px) {
   .menu__carte-descript {
     font-size: 17px;
   }
@@ -1303,16 +1304,18 @@ p, .acc__info {
   width: 100%;
   display: flex;
   justify-content: center;
+  padding-top: 44px;
 }
 @media screen and (min-width: 960px) {
   .menu__carte-btnwrap {
     justify-content: end;
     padding-right: 196px;
+    padding-top: 78px;
   }
 }
 @media screen and (min-width: 1280px) {
   .menu__carte-btnwrap {
-    padding-right: calc((100vw - 1280px) / 2);
+    padding-right: max(20px, (100vw - 1280px) / 2);
   }
 }
 .menu__course {

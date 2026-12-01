@@ -231,8 +231,8 @@ h5 {
     opacity: 0;
     transform: translateY(6%);
     transition:
-      transform 0.8s,
-      opacity 0.8s;
+    transform 0.8s,
+    opacity 0.8s;
     transition-delay: 0.2s;
   }
 
@@ -248,7 +248,7 @@ h5 {
     @include mq(xl) {
       height: 100px;
       margin: 0 auto;
-      padding-inline: clamp(20px, calc((100vw - 1200px) / 2), 196px);
+      padding-inline: clamp(20px, calc((100vw - 1280px) / 2), 196px);
     }
   }
 
