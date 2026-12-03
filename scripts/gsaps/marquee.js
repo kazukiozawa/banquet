@@ -6,6 +6,11 @@ class Marquee {
 
         if (!this.marquee || !this.track || !this.group) return;
 
+        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.playing = false;
+        this.shift = 0;
+        this.animation = null;
+
         this.#setupMarquee();
         this.viewportWidth = window.innerWidth;
         this.onResize = () => {
@@ -17,9 +22,14 @@ class Marquee {
     }
 
     #setupMarquee() {
+        this.animation?.cancel();
+        this.animation = null;
+
         this.track.querySelectorAll('.marquee__group:not(:first-child)')
             .forEach(clone => clone.remove());
 
+        // iOS は最初から paused の CSS アニメーションを、あとから running にしても動かさない。
+        // CSS 変数を使った keyframes も距離 0 のまま固まることがある。
         this.track.style.animation = 'none';
         this.track.style.transform = 'none';
 
@@ -32,21 +42,44 @@ class Marquee {
             this.track.appendChild(clone);
         }
 
+        this.shift = groupWidth;
         this.track.style.setProperty('--marquee-shift', `${groupWidth}px`);
-        this.track.style.animation = '';
-        this.track.style.transform = '';
+
+        if (this.playing) this.#start();
+    }
+
+    #start() {
+        if (!this.track || !this.shift || this.reduceMotion) return;
+
+        this.animation?.cancel();
+        this.animation = this.track.animate(
+            [
+                { transform: 'translate3d(0, 0, 0)' },
+                { transform: `translate3d(${-this.shift}px, 0, 0)` },
+            ],
+            {
+                duration: 30000,
+                iterations: Infinity,
+                easing: 'linear',
+            }
+        );
     }
 
     play() {
-        this.track?.style.setProperty('animation-play-state', 'running');
+        if (this.reduceMotion) return;
+        this.playing = true;
+        if (!this.shift) this.#setupMarquee();
+        if (!this.animation) this.#start();
+        else this.animation.play();
     }
 
     pause() {
-        this.track?.style.setProperty('animation-play-state', 'paused');
+        this.playing = false;
+        this.animation?.pause();
     }
 
     destroy() {
         window.removeEventListener('resize', this.onResize);
-        this.track?.style.removeProperty('animation-play-state');
+        this.animation?.cancel();
     }
 }

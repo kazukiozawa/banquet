@@ -1,10 +1,20 @@
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 document.addEventListener("DOMContentLoaded", () => {
-  const lenis = new Lenis();
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
+  // スマホのアドレスバーで画面の高さが変わると、ScrollTrigger が位置を
+  // 計算し直してスクロールが上下にガクつく。
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // タッチ操作ではブラウザ標準のスクロールを使う。Lenis を重ねると指と位置がずれる。
+  if (!isTouch && !reduceMotion && typeof Lenis !== "undefined") {
+    const lenis = new Lenis();
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
 
   gsap.to(".fv", {
     paddingTop: 0,
