@@ -1740,6 +1740,7 @@ p, .acc__info {
   display: flex;
   width: -moz-max-content;
   width: max-content;
+  will-change: transform;
 }
 .marquee__group {
   display: flex;

@@ -986,6 +986,7 @@ p {
   &__track {
     display: flex;
     width: max-content;
+    will-change: transform;
   }
 
   &__group {
