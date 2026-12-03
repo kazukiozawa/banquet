@@ -753,9 +753,6 @@ p {
         font-size: 24px;
       }
     }
-
-    &-price {}
-
     &-detail {
       padding-top: 24px;
     }
@@ -970,7 +967,8 @@ p {
 
 .marquee {
   width: 100%;
-  overflow: clip;
+  overflow: hidden;
+  touch-action: pan-y;
   background-color: #fbf7f0;
   position: relative;
   z-index: 10;
@@ -1011,6 +1009,7 @@ p {
   &__img {
     display: block;
     width: 300px;
+    max-width: none;
     height: 200px;
     flex-shrink: 0;
     object-fit: cover;
@@ -1067,11 +1066,5 @@ p {
     left: 0;
     width: 100%;
     height: 10px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    transform: none;
   }
 }

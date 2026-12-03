@@ -6,16 +6,17 @@ class Marquee {
 
         if (!this.marquee || !this.track || !this.group) return;
 
-        this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.offset = 0;
         this.shift = 0;
         this.last = null;
         this.frame = 0;
 
+        // Android Chrome は overflow:clip の中の transform を描画しないことがある。
+        this.marquee.style.overflow = 'hidden';
+        this.track.style.transform = 'none';
+
         this.#setupMarquee();
-        if (!this.reduceMotion) {
-            this.frame = requestAnimationFrame((time) => this.#tick(time));
-        }
+        this.frame = requestAnimationFrame((time) => this.#tick(time));
 
         this.viewportWidth = window.innerWidth;
         this.onResize = () => {
@@ -31,7 +32,7 @@ class Marquee {
         this.track.querySelectorAll('.marquee__group:not(:first-child)')
             .forEach(clone => clone.remove());
 
-        const groupWidth = this.group.offsetWidth;
+        const groupWidth = this.group.scrollWidth;
         if (groupWidth <= 0) return;
 
         while (this.track.scrollWidth < this.marquee.clientWidth + groupWidth) {
@@ -46,25 +47,18 @@ class Marquee {
 
     #tick(now) {
         this.frame = requestAnimationFrame((time) => this.#tick(time));
-        if (this.reduceMotion || !this.track) return;
+        if (!this.track) return;
 
         if (!this.shift) {
             this.#setupMarquee();
             if (!this.shift) return;
         }
 
-        const rect = this.marquee.getBoundingClientRect();
-        const nearScreen = rect.bottom > -100 && rect.top < window.innerHeight + 100;
-        if (!nearScreen) {
-            this.last = null;
-            return;
-        }
-
         if (this.last == null) this.last = now;
-        const delta = now - this.last;
+        const delta = Math.min(now - this.last, 50);
         this.last = now;
         this.offset = (this.offset + (delta / 30000) * this.shift) % this.shift;
-        this.track.style.transform = `translate3d(${-this.offset}px, 0, 0)`;
+        this.marquee.scrollLeft = this.offset;
     }
 
     play() {}
