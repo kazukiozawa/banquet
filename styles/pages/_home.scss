@@ -988,9 +988,6 @@ p {
   &__track {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 30s linear infinite;
-    animation-play-state: paused;
-    will-change: transform;
   }
 
   &__group {
@@ -1073,18 +1070,8 @@ p {
   }
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(calc(-1 * var(--marquee-shift, 0px)), 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
-    animation: none;
+    transform: none;
   }
 }

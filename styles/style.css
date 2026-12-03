@@ -1739,9 +1739,6 @@ p, .acc__info {
   display: flex;
   width: -moz-max-content;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
-  animation-play-state: paused;
-  will-change: transform;
 }
 .marquee__group {
   display: flex;
@@ -1826,16 +1823,8 @@ p, .acc__info {
   height: 10px;
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(calc(-1 * var(--marquee-shift, 0px)), 0, 0);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
-    animation: none;
+    transform: none;
   }
 }/*# sourceMappingURL=style.css.map */

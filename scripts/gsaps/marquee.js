@@ -7,11 +7,16 @@ class Marquee {
         if (!this.marquee || !this.track || !this.group) return;
 
         this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        this.playing = false;
+        this.offset = 0;
         this.shift = 0;
-        this.animation = null;
+        this.last = null;
+        this.frame = 0;
 
         this.#setupMarquee();
+        if (!this.reduceMotion) {
+            this.frame = requestAnimationFrame((time) => this.#tick(time));
+        }
+
         this.viewportWidth = window.innerWidth;
         this.onResize = () => {
             if (window.innerWidth === this.viewportWidth) return;
@@ -19,21 +24,14 @@ class Marquee {
             this.#setupMarquee();
         };
         window.addEventListener('resize', this.onResize);
+        window.addEventListener('load', () => this.#setupMarquee());
     }
 
     #setupMarquee() {
-        this.animation?.cancel();
-        this.animation = null;
-
         this.track.querySelectorAll('.marquee__group:not(:first-child)')
             .forEach(clone => clone.remove());
 
-        // iOS は最初から paused の CSS アニメーションを、あとから running にしても動かさない。
-        // CSS 変数を使った keyframes も距離 0 のまま固まることがある。
-        this.track.style.animation = 'none';
-        this.track.style.transform = 'none';
-
-        const groupWidth = this.group.getBoundingClientRect().width;
+        const groupWidth = this.group.offsetWidth;
         if (groupWidth <= 0) return;
 
         while (this.track.scrollWidth < this.marquee.clientWidth + groupWidth) {
@@ -43,43 +41,38 @@ class Marquee {
         }
 
         this.shift = groupWidth;
-        this.track.style.setProperty('--marquee-shift', `${groupWidth}px`);
-
-        if (this.playing) this.#start();
+        this.offset = this.offset % groupWidth;
     }
 
-    #start() {
-        if (!this.track || !this.shift || this.reduceMotion) return;
+    #tick(now) {
+        this.frame = requestAnimationFrame((time) => this.#tick(time));
+        if (this.reduceMotion || !this.track) return;
 
-        this.animation?.cancel();
-        this.animation = this.track.animate(
-            [
-                { transform: 'translate3d(0, 0, 0)' },
-                { transform: `translate3d(${-this.shift}px, 0, 0)` },
-            ],
-            {
-                duration: 30000,
-                iterations: Infinity,
-                easing: 'linear',
-            }
-        );
+        if (!this.shift) {
+            this.#setupMarquee();
+            if (!this.shift) return;
+        }
+
+        const rect = this.marquee.getBoundingClientRect();
+        const nearScreen = rect.bottom > -100 && rect.top < window.innerHeight + 100;
+        if (!nearScreen) {
+            this.last = null;
+            return;
+        }
+
+        if (this.last == null) this.last = now;
+        const delta = now - this.last;
+        this.last = now;
+        this.offset = (this.offset + (delta / 30000) * this.shift) % this.shift;
+        this.track.style.transform = `translate3d(${-this.offset}px, 0, 0)`;
     }
 
-    play() {
-        if (this.reduceMotion) return;
-        this.playing = true;
-        if (!this.shift) this.#setupMarquee();
-        if (!this.animation) this.#start();
-        else this.animation.play();
-    }
+    play() {}
 
-    pause() {
-        this.playing = false;
-        this.animation?.pause();
-    }
+    pause() {}
 
     destroy() {
         window.removeEventListener('resize', this.onResize);
-        this.animation?.cancel();
+        cancelAnimationFrame(this.frame);
     }
 }
