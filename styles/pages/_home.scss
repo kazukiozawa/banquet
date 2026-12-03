@@ -18,7 +18,6 @@ p {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100vh;
   height: 100svh;
   overflow: hidden;
   // padding-top: 40px;
@@ -46,7 +45,7 @@ p {
     background-size: cover;
     background-position: center;
 
-    height: 81vh;
+    height: 81svh;
     // height: calc(100vh - $headerHeight - 80px);
     // margin-top: calc($headerHeight + 40px);
     // margin-top: 40px;
@@ -111,7 +110,7 @@ p {
   background-color: rgba(251, 247, 240, 0.8);
 
   &__intro {
-    height: 105vh;
+    height: 105svh;
     position: relative;
 
     padding: 0 20px;
@@ -306,7 +305,7 @@ p {
   z-index: 10;
 
   &__intro {
-    height: 130vh;
+    height: 130svh;
     max-height: 1024px;
     position: relative;
 
@@ -328,12 +327,12 @@ p {
     }
 
     @include mq(lg) {
-      height: 118vh;
+      height: 118svh;
       max-height: none;
     }
 
     @media (min-width: 1500) {
-      height: 100vh;
+      height: 100svh;
     }
 
     & .deco-flower {
@@ -502,7 +501,7 @@ p {
   }
 
   &__carte {
-    min-height: 100vh;
+    min-height: 100svh;
     margin: 0 20px;
     position: relative;
     margin-bottom: 108px;
