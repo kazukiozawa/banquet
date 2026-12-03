@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 計算し直してスクロールが上下にガクつく。
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const isTouch = window.matchMedia("(pointer: coarse), (hover: none)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // タッチ操作ではブラウザ標準のスクロールを使う。Lenis を重ねると指と位置がずれる。
@@ -16,28 +16,30 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.ticker.lagSmoothing(0);
   }
 
-  gsap.to(".fv", {
-    paddingTop: 0,
-    scrollTrigger: {
-      trigger: ".about",
-      start: "top bottom",
-      end: "top top",
-      scrub: 1,
-    },
-  });
+  // 高さや余白をスクロールに合わせて変えると、ページの長さが変わって上下にガクつく。
+  // この動きは横幅に余裕がある画面だけにする。
+  gsap.matchMedia().add("(min-width: 960px)", () => {
+    gsap.to(".fv", {
+      paddingTop: 0,
+      scrollTrigger: {
+        trigger: ".about",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+      },
+    });
 
-  gsap.to(".fv__container", {
-    marginLeft: 0,
-    height: "100vh",
-
-    immediateRender: false,
-
-    scrollTrigger: {
-      trigger: ".about",
-      start: "top bottom",
-      end: "top top",
-      scrub: 1,
-    },
+    gsap.to(".fv__container", {
+      marginLeft: 0,
+      height: "100vh",
+      immediateRender: false,
+      scrollTrigger: {
+        trigger: ".about",
+        start: "top bottom",
+        end: "top top",
+        scrub: 1,
+      },
+    });
   });
 });
 

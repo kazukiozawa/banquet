@@ -89,8 +89,11 @@ class Marquee {
         this.marquee.style.overflow = 'hidden';
 
         this.#setupMarquee();
+        this.viewportWidth = window.innerWidth;
 
         this.onResize = () => {
+            if (window.innerWidth === this.viewportWidth) return;
+            this.viewportWidth = window.innerWidth;
             this.#setupMarquee();
         };
 

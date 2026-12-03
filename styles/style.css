@@ -877,6 +877,8 @@ p, .acc__info {
   top: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh;
+  overflow: hidden;
   padding-top: 128px;
 }
 @media screen and (min-width: 960px) {
