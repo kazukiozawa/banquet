@@ -745,12 +745,12 @@ h5 {
   flex-direction: column;
   justify-content: space-between;
   background-color: #f1ede6;
-  transition: opacity 1s, filter 1s visibility 1s;
   display: flex;
   z-index: 200;
   visibility: hidden;
   pointer-events: none;
   opacity: 0;
+  transition: opacity 1s, filter 1s, visibility 0s linear 1s;
 }
 #mobile-menu .mobile-menu__btn {
   width: 56px;
@@ -851,6 +851,7 @@ h5 {
   opacity: 1;
   pointer-events: auto;
   visibility: visible;
+  transition: opacity 1s, filter 1s, visibility 0s linear 0s;
 }
 
 p, .acc__info {
