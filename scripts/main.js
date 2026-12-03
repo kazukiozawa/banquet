@@ -19,7 +19,7 @@ class Main {
     }
 
     #init() {
-        // new MobileMenu;
+        new MobileMenu;
         // Pace.on('done', this.#scrollInit.bind(this));
     }
 

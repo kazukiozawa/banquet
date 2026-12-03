@@ -2,6 +2,7 @@ class MobileMenu {
   constructor() {
     this.DOM = {};
     this.DOM.btn = document.querySelector(".mobile-menu__btn");
+    this.DOM.closeBtn = document.querySelector("#close-btn");
     // this.DOM.cover = document.querySelector(".mobile-menu__cover");
     this.DOM.container = document.querySelector("#global-container");
     this.eventType = this._getEventType();
@@ -15,56 +16,29 @@ class MobileMenu {
 
     return isTouchCapable ? "touchstart" : "click";
   }
-  _toggle() {
-    this.DOM.container.classList.toggle("menu-open");
+  _add() {
+    this.DOM.container.classList.add("menu-open");
+  }
+  _remove() {
+    this.DOM.container.classList.remove("menu-open");
   }
 
   _addEvent() {
-    this.DOM.btn.addEventListener(this.eventType, this._toggle.bind(this));
-    // this.DOM.cover.addEventListener(this.eventType, this._toggle.bind(this));
+    this.DOM.btn.addEventListener(this.eventType, this._add.bind(this));
+    this.DOM.closeBtn.addEventListener(this.eventType, this._remove.bind(this));
+
   }
+  
 }
 
-window.addEventListener('scroll', function () {
-  const scrollPosition = window.scrollY; // スクロール位置を取得
-  const bgInside = document.querySelector('.aboutMv__bg-inside');
+// window.addEventListener('scroll', function () {
+//   const scrollPosition = window.scrollY; // スクロール位置を取得
+//   const bgInside = document.querySelector('.aboutMv__bg-inside');
   
-  // 背景を動かす速度を調整（スクロール量の0.5倍で遅くする）
-  const speed = 0.5;
-  const offset = scrollPosition * speed;
+//   // 背景を動かす速度を調整（スクロール量の0.5倍で遅くする）
+//   const speed = 0.5;
+//   const offset = scrollPosition * speed;
 
-  // transformで背景の位置を変更
+//   // transformで背景の位置を変更
  
-});
-
-class BgSlow {
-  constructor (el){
-    this.DOM = {};
-    this.DOM.el = el instanceof HTMLElement ? el : document.querySelector(el);
-    // this.DOM.bgInside = document.querySelector('.aboutMv__bg-inside') || document.querySelector('.workMv__bg-inside');
-    // this.DOM.bgInside = document.querySelector(el);
-    console.log(1);
-    this.speed = .4;
-    this._EventSlow = this._EventSlow.bind(this);
-    
-  }
-
-  addSlow() {
-    window.addEventListener('scroll', this._EventSlow);
-    this.DOM.el.style.willChange ='transform';
-  }
-  removeSlow() {
-    window.removeEventListener('scroll', this._EventSlow);
-    this.DOM.el.style.willChange ='';
-  }
-  
-  _EventSlow() {
-    if(!this.DOM.el){
-      return;
-    }
-    const scrollPosition = window.scrollY;
-    const offset = scrollPosition * this.speed;
-    // console.log(`offset${offset.toFixed(1)} = ${scrollPosition} * ${this.speed}`);
-    this.DOM.el.style.transform = `translateY(${offset}px)`;
-  }
-}
+// });

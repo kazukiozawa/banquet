@@ -64,8 +64,8 @@ p {
     width: 138px;
     // display: none;
     position: absolute;
-    top: 22px;
-    left: 0;
+    top: 20px;
+    left: 6px;
     transition:
       filter 1s,
       opacity 1s;
@@ -310,17 +310,17 @@ p {
 
     &.inview {
       & .deco-flower {
-       filter: none;
+        filter: none;
         opacity: 1;
       }
 
       & .deco-fruit {
-       filter: none;
+        filter: none;
         opacity: 1;
       }
 
       & .deco-fish {
-       filter: none;
+        filter: none;
         opacity: 1;
       }
     }
@@ -339,7 +339,7 @@ p {
       left: 0;
       width: 314px;
     }
-    
+
     & .deco-fruit {
       top: 0;
       right: -10px;
@@ -347,7 +347,7 @@ p {
       filter: blur(2px);
       transition-delay: 0.4s;
     }
-    
+
     & .deco-fish {
       top: 62%;
       right: -20px;
@@ -435,7 +435,8 @@ p {
         top: clamp(80px, 10vh, 120px);
         left: $lgMargin;
       }
-      @include mq(xl){
+
+      @include mq(xl) {
         left: 16%;
       }
     }
@@ -488,7 +489,7 @@ p {
   &__descript {
     margin: 0 auto;
     text-align: center;
-    max-width: 664px;
+    max-width: 700px;
     color: $cBlack;
 
     text-shadow:
@@ -505,11 +506,11 @@ p {
     margin-bottom: 108px;
 
     @include mq(sm) {
-      margin-inlune: 5%;
+      margin-inline: 5%;
     }
 
     @include mq(md) {
-      margin-inlune: 10%;
+      margin-inline: 10%;
     }
 
     @include mq(lg) {
@@ -524,8 +525,7 @@ p {
       // margin: 0 auto;
     }
 
-    @include mq(xl) {
-    }
+    @include mq(xl) {}
 
     &-list {
       display: flex;
@@ -545,52 +545,52 @@ p {
       }
     }
 
-      &-item {
-        position: relative;
-        margin: 0 auto;
-        flex-shrink: 0;
+    &-item {
+      position: relative;
+      margin: 0 auto;
+      flex-shrink: 0;
 
-        & + .menu__carte-list {
-          margin-top: 68px;
-
-          @include mq(lg) {
-            margin-top: 0;
-          }
-        }
-
-        @include mq(md) {
-          max-width: 350px;
-        }
+      &+.menu__carte-list {
+        margin-top: 68px;
 
         @include mq(lg) {
           margin-top: 0;
-          max-width: none;
-          width: min(32vw, 368px);
-          max-width: 368px;
-        }
-
-        @include mq(xl) {
-          width: min(39vw, 368px);
-          // width: 368px;
-        }
-        
-        @include mq(xxl) {
-          max-width: 468px;
-          width: 468px;
-        }
-
-        &:nth-child(2) {
-          .menu__carte-category {
-            background-color: #019d91;
-          }
-        }
-
-        &:nth-child(3) {
-          .menu__carte-category {
-            background-color: #bc9393;
-          }
         }
       }
+
+      @include mq(md) {
+        max-width: 350px;
+      }
+
+      @include mq(lg) {
+        margin-top: 0;
+        max-width: none;
+        width: min(32vw, 368px);
+        max-width: 368px;
+      }
+
+      @include mq(xl) {
+        width: min(39vw, 368px);
+        // width: 368px;
+      }
+
+      @include mq(xxl) {
+        max-width: 468px;
+        width: 468px;
+      }
+
+      &:nth-child(2) {
+        .menu__carte-category {
+          background-color: #019d91;
+        }
+      }
+
+      &:nth-child(3) {
+        .menu__carte-category {
+          background-color: #bc9393;
+        }
+      }
+    }
 
     &-category {
       position: absolute;
@@ -617,8 +617,7 @@ p {
       width: 100%;
       aspect-ratio: 1.3 / 1;
 
-      @include mq(md) {
-      }
+      @include mq(md) {}
 
       img {
         width: 100%;
@@ -660,7 +659,8 @@ p {
         padding-right: $lgMargin;
         padding-top: 78px;
       }
-      @include mq(xl){
+
+      @include mq(xl) {
         // padding-right: calc((100vw - 1280px) / 2);
         padding-right: max(20px, calc((100vw - 1280px) / 2));
       }
@@ -754,8 +754,7 @@ p {
       }
     }
 
-    &-price {
-    }
+    &-price {}
 
     &-detail {
       padding-top: 24px;
@@ -886,11 +885,11 @@ p {
     height: 420px;
     width: 100%;
     margin-bottom: 80px;
-    pointer-events: none;
+    // pointer-events: none;
   }
 
   &__info {
-    max-width: 588px;
+    // max-width: 588px;
     margin: 0 auto;
 
     @include mq(lg) {
@@ -912,7 +911,10 @@ p {
     }
 
     &-title {
-      width: 116px;
+      @include mq(lg) {
+        width: 116px;
+
+      }
     }
 
     &-data {
@@ -921,6 +923,46 @@ p {
       @include mq(lg) {
         margin-left: 0;
       }
+
+    }
+
+    &-way {
+      // border-top: 1px solid $cGray;
+      margin-top: 24px;
+
+      @include mq(lg) {
+        & .acc__info-item {
+          display: block;
+        }
+
+        & .acc__info-title {
+          width: 100%;
+        }
+
+        & .acc__info-data {
+          margin-left: 10px;
+        }
+
+        // display: block;
+      }
+
+      &-title {
+        margin-left: -5px;
+      }
+
+      &-data {
+        margin-left: 10px;
+      }
+    }
+
+
+    &-line {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: $cGray;
+      margin-bottom: 24px;
+
     }
   }
 
@@ -934,9 +976,11 @@ p {
   z-index: 10;
   padding-bottom: 48px;
   margin-bottom: 100vh;
+
   @include mq(lg) {
     padding-bottom: 80px;
   }
+
   @include mq(xl) {
     padding-bottom: 100px;
   }
