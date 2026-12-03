@@ -8,6 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const isTouch = window.matchMedia("(pointer: coarse), (hover: none)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // LINE の上下バーは画面の高さを 25% 以上変えることがある。
+  // その変化では ScrollTrigger に位置を計算し直させない。
+  if (isTouch) {
+    ScrollTrigger.config({
+      ignoreMobileResize: true,
+      autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+    });
+    let viewportWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === viewportWidth) return;
+      viewportWidth = window.innerWidth;
+      ScrollTrigger.refresh();
+    });
+  }
+
   // タッチ操作ではブラウザ標準のスクロールを使う。Lenis を重ねると指と位置がずれる。
   if (!isTouch && !reduceMotion && typeof Lenis !== "undefined") {
     const lenis = new Lenis();

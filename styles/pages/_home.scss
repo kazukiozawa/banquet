@@ -18,7 +18,7 @@ p {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100svh;
+  height: calc(var(--stable-vh, 1svh) * 100);
   overflow: hidden;
   // padding-top: 40px;
   padding-top: calc($headerHeight + 40px);
@@ -45,15 +45,15 @@ p {
     background-size: cover;
     background-position: center;
 
-    height: 81svh;
-    // height: calc(100vh - $headerHeight - 80px);
+    height: calc(var(--stable-vh, 1svh) * 81);
+    // height: calc(calc(var(--stable-vh, 1svh) * 100) - $headerHeight - 80px);
     // margin-top: calc($headerHeight + 40px);
     // margin-top: 40px;
 
     @include mq(lg) {
       margin-top: 0;
       margin-left: 188px;
-      height: 87vh;
+      height: calc(var(--stable-vh, 1svh) * 87);
     }
 
     @include mq(xl) {
@@ -88,7 +88,7 @@ p {
     display: block;
     color: white;
     padding-left: 20px;
-    padding-top: 58vh;
+    padding-top: calc(var(--stable-vh, 1svh) * 58);
     font-weight: 400;
     transition:
       filter 1s,
@@ -98,7 +98,7 @@ p {
 
     @include mq(lg) {
       padding-left: 3vw;
-      padding-top: 65vh;
+      padding-top: calc(var(--stable-vh, 1svh) * 65);
     }
   }
 }
@@ -110,7 +110,7 @@ p {
   background-color: rgba(251, 247, 240, 0.8);
 
   &__intro {
-    height: 105svh;
+    height: calc(var(--stable-vh, 1svh) * 105);
     position: relative;
 
     padding: 0 20px;
@@ -123,10 +123,10 @@ p {
   &__sticky {
     position: sticky;
     padding-top: 132px;
-    top: 20vh;
+    top: calc(var(--stable-vh, 1svh) * 20);
 
     @include mq(lg) {
-      top: 26vh;
+      top: calc(var(--stable-vh, 1svh) * 26);
     }
   }
 
@@ -157,7 +157,7 @@ p {
 
   &__consept {
     text-align: center;
-    padding-top: 3vh;
+    padding-top: calc(var(--stable-vh, 1svh) * 3);
     margin: 0 auto;
 
     @include mq(md) {
@@ -167,7 +167,7 @@ p {
 
   &__scene {
     position: relative;
-    margin-top: 40vh;
+    margin-top: calc(var(--stable-vh, 1svh) * 40);
     width: 100%;
     aspect-ratio: 390 / 1474;
     height: auto;
@@ -305,7 +305,7 @@ p {
   z-index: 10;
 
   &__intro {
-    height: 130svh;
+    height: calc(var(--stable-vh, 1svh) * 130);
     max-height: 1024px;
     position: relative;
 
@@ -327,12 +327,12 @@ p {
     }
 
     @include mq(lg) {
-      height: 118svh;
+      height: calc(var(--stable-vh, 1svh) * 118);
       max-height: none;
     }
 
     @media (min-width: 1500) {
-      height: 100svh;
+      height: calc(var(--stable-vh, 1svh) * 100);
     }
 
     & .deco-flower {
@@ -433,7 +433,7 @@ p {
     &-wrap {
       @include mq(lg) {
         position: absolute;
-        top: clamp(80px, 10vh, 120px);
+        top: clamp(80px, calc(var(--stable-vh, 1svh) * 10), 120px);
         left: $lgMargin;
       }
 
@@ -474,11 +474,11 @@ p {
     }
 
     @include mq(lg) {
-      padding-top: 40vh;
+      padding-top: calc(var(--stable-vh, 1svh) * 40);
     }
 
     & .main-title {
-      margin-bottom: 7vh;
+      margin-bottom: calc(var(--stable-vh, 1svh) * 7);
       text-shadow:
         -1px -1px 0 $cWhite,
         1px -1px 0 $cWhite,
@@ -501,7 +501,7 @@ p {
   }
 
   &__carte {
-    min-height: 100svh;
+    min-height: calc(var(--stable-vh, 1svh) * 100);
     margin: 0 20px;
     position: relative;
     margin-bottom: 108px;
@@ -535,7 +535,7 @@ p {
 
       @include mq(lg) {
         flex-direction: row;
-        padding-top: clamp(80px, 38vh, 340px);
+        padding-top: clamp(80px, calc(var(--stable-vh, 1svh) * 38), 340px);
       }
 
       @include mq(xxl) {
@@ -974,7 +974,7 @@ p {
   position: relative;
   z-index: 10;
   padding-bottom: 48px;
-  margin-bottom: 100vh;
+  margin-bottom: calc(var(--stable-vh, 1svh) * 100);
 
   @include mq(lg) {
     padding-bottom: 80px;
@@ -1064,7 +1064,7 @@ p {
 
   & .reserve-trigger {
     position: absolute;
-    bottom: -50vh;
+    bottom: -calc(var(--stable-vh, 1svh) * 50);
     left: 0;
     width: 100%;
     height: 10px;

@@ -323,7 +323,7 @@ h5 {
   background-image: url("../images/reserveBg.png");
   background-repeat: no-repeat;
   background-size: cover;
-  height: 100vh;
+  height: calc(var(--stable-vh, 1svh) * 100);
   width: 100%;
   display: flex;
   justify-content: center;
@@ -487,7 +487,7 @@ h5 {
   color: $cWhite;
 
   @include mq(lg) {
-    // height: 100vh;
+    // height: calc(var(--stable-vh, 1svh) * 100);
   }
 
   &__inner {
@@ -597,7 +597,7 @@ h5 {
 
   & .reserve-trigger {
     position: absolute;
-    top: -50vh;
+    top: -calc(var(--stable-vh, 1svh) * 50);
     left: 0;
     width: 100%;
     height: 14px;
