@@ -36,11 +36,11 @@
 
   & .mobile-menu__btn {
     width: 56px;
-    background-color: #f1ede6;
+    background-color: $cMain;
 
     & span {
       width: 28px;
-      background-color: $cMain;
+      background-color: $cWhite;
 
       // display: none;
 

@@ -1,5 +1,28 @@
 @use "../globals" as *;
 
+@mixin btn-hover {
+  color: $cWhite;
+
+  &::before {
+    top: -76%;
+    border-radius: 55% 45% 42% 95% / 55% 48% 200% 45%;
+    opacity: 1;
+    transform: rotate(-15deg);
+  }
+
+  & svg {
+    fill: $cWhite;
+  }
+
+  &.mobile-menu__btn {
+    & .borders-wrap {
+      span {
+        background-color: $cWhite;
+      }
+    }
+  }
+}
+
 .btn {
   width: fit-content;
   height: 36px;
@@ -50,29 +73,18 @@
       border-radius 0.8s ease;
   }
 
-  &:hover {
-    color: $cWhite;
-
-    &::before {
-      top: -76%;
-      border-radius: 55% 45% 42% 95% / 55% 48% 200% 45%;
-      opacity: 1;
-      transform: rotate(-15deg);
-    }
-
-    & svg {
-      fill: $cWhite;
-    }
-
-    &.mobile-menu__btn {
-      & .borders-wrap {
-        span {
-          background-color: $cWhite;
-
-        }
-      }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @include btn-hover;
     }
   }
+
+  @media (hover: none) and (pointer: coarse) {
+    &:active {
+      @include btn-hover;
+    }
+  }
+
 
 
   &-reverse {

@@ -39,20 +39,39 @@
   transform: rotate(-12deg);
   transition: top 0.8s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.8s ease;
 }
-.btn:hover {
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    color: #ffffff;
+  }
+  .btn:hover::before {
+    top: -76%;
+    border-radius: 55% 45% 42% 95%/55% 48% 200% 45%;
+    opacity: 1;
+    transform: rotate(-15deg);
+  }
+  .btn:hover svg {
+    fill: #ffffff;
+  }
+  .btn:hover.mobile-menu__btn .borders-wrap span {
+    background-color: #ffffff;
+  }
 }
-.btn:hover::before {
-  top: -76%;
-  border-radius: 55% 45% 42% 95%/55% 48% 200% 45%;
-  opacity: 1;
-  transform: rotate(-15deg);
-}
-.btn:hover svg {
-  fill: #ffffff;
-}
-.btn:hover.mobile-menu__btn .borders-wrap span {
-  background-color: #ffffff;
+@media (hover: none) and (pointer: coarse) {
+  .btn:active {
+    color: #ffffff;
+  }
+  .btn:active::before {
+    top: -76%;
+    border-radius: 55% 45% 42% 95%/55% 48% 200% 45%;
+    opacity: 1;
+    transform: rotate(-15deg);
+  }
+  .btn:active svg {
+    fill: #ffffff;
+  }
+  .btn:active.mobile-menu__btn .borders-wrap span {
+    background-color: #ffffff;
+  }
 }
 .btn-reverse {
   background-color: #0C5C35;
@@ -441,7 +460,6 @@ h5 {
 .reserve {
   top: 0;
   position: fixed;
-  opacity: 0;
   z-index: 5;
   background-image: url("../images/reserveBg.png");
   background-repeat: no-repeat;
@@ -452,9 +470,10 @@ h5 {
   justify-content: center;
   align-items: center;
   padding: 0 20px;
+  visibility: hidden;
 }
 .reserve.inview {
-  opacity: 1;
+  visibility: visible;
 }
 .reserve__inner {
   position: relative;
@@ -783,11 +802,11 @@ h5 {
 }
 #mobile-menu .mobile-menu__btn {
   width: 56px;
-  background-color: #f1ede6;
+  background-color: #0C5C35;
 }
 #mobile-menu .mobile-menu__btn span {
   width: 28px;
-  background-color: #0C5C35;
+  background-color: #ffffff;
 }
 #mobile-menu .mobile-menu__btn span:nth-child(1) {
   transform: translateY(3px) rotate(25deg);
