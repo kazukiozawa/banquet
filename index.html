@@ -20,23 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles/vendors/css-reset.css" />
-  <script>
-    (function () {
-      var width = window.innerWidth;
-      var lockHeight = function () {
-        document.documentElement.style.setProperty(
-          "--stable-vh",
-          window.innerHeight / 100 + "px"
-        );
-      };
-      lockHeight();
-      window.addEventListener("resize", function () {
-        if (window.innerWidth === width) return;
-        width = window.innerWidth;
-        lockHeight();
-      });
-    })();
-  </script>
+  <script src="scripts/libs/stable-vh.js"></script>
   <!-- <link rel="stylesheet" href="styles/vendors/swiper-bundle.min.css" /> -->
   <link rel="stylesheet" href="styles/style.css?v=7" />
 
@@ -56,9 +40,11 @@
   <script src="scripts/gsaps/fv-spacing.js?v=7" defer></script>
   <script src="scripts/gsaps/reserve-inview.js" defer></script>
   <script src="scripts/gsaps/marquee.js?v=6" defer></script>
+  <script src="scripts/libs/marquee.js" defer></script>
   <script src="scripts/libs/mobile-menu.js" defer></script>
   <!-- <script src="scripts/libs/text-animation.js" defer></script> -->
   <script src="scripts/libs/scroll.js" defer></script>
+  <script src="scripts/libs/map-pointer.js" defer></script>
   <script src="scripts/main.js" defer></script>
 </head>
 
@@ -326,9 +312,12 @@
               <span class="main-title__line"></span>
             </h2>
           </div>
-          <iframe class="map-embed"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.282893699412!2d129.4881445754917!3d28.38052237580323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x351fbb00160ceaaf%3A0xd96c91fb7040589!2z5aWE576O44Gu6aKo5ZyfIEJhbnF1ZXQo44OQ44Oz44KxKSB8IOWlhOe-jumjn-adkOOBruODk-OCueODiOODrQ!5e0!3m2!1sja!2sjp!4v1793163133659!5m2!1sja!2sjp"
-            allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="map-embed">
+            <iframe class="map-embed__frame"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.282893699412!2d129.4881445754917!3d28.38052237580323!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x351fbb00160ceaaf%3A0xd96c91fb7040589!2z5aWE576O44Gu6aKo5ZyfIEJhbnF1ZXQo44OQ44Oz44KxKSB8IOWlhOe-jumjn-adkOOBruODk-OCueODiOODrQ!5e0!3m2!1sja!2sjp!4v1793163133659!5m2!1sja!2sjp"
+              allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <button type="button" class="map-embed__cover" aria-label="地図を操作する"></button>
+          </div>
           <div class="acc__info-wrap">
             <dl class="acc__info">
               <div class="acc__info-item">

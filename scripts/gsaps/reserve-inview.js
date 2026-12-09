@@ -24,7 +24,7 @@
 const reserve = document.querySelector(".reserve");
 
 ScrollTrigger.create({
-  trigger: ".about__scene",
+  trigger: ".menu",
   start: "top top",
 
   onUpdate: (self) => {

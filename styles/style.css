@@ -153,6 +153,31 @@ body {
   letter-spacing: 0.05rem;
 }
 
+.map-embed {
+  position: relative;
+}
+.map-embed__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+.map-embed__cover {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.map-embed.is-active .map-embed__frame {
+  pointer-events: auto;
+}
+.map-embed.is-active .map-embed__cover {
+  pointer-events: none;
+}
+
 a {
   text-decoration: none;
   color: #0c0700;
@@ -421,7 +446,7 @@ h5 {
   background-image: url("../images/reserveBg.png");
   background-repeat: no-repeat;
   background-size: cover;
-  height: calc(var(--stable-vh, 1svh) * 100);
+  height: 100svh;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -439,7 +464,7 @@ h5 {
   padding: 40px 20px;
   border-radius: 2px;
   box-shadow: 2px 5px 5px rgba(12, 7, 0, 0.4);
-  transition: opacity 0.8s ease-in-out 0.3s, transform 0.8s ease-in-out 0.3s;
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
   transform: translateY(12%);
   opacity: 0;
 }
@@ -667,7 +692,7 @@ h5 {
 }
 .footer .reserve-trigger {
   position: absolute;
-  top: -calc(var(--stable-vh, 1svh) * 50);
+  top: -50svh;
   left: 0;
   width: 100%;
   height: 14px;
@@ -1241,7 +1266,7 @@ p, .acc__info {
 @media screen and (min-width: 960px) {
   .menu__title-wrap {
     position: absolute;
-    top: clamp(80px, calc(var(--stable-vh, 1svh) * 10), 120px);
+    top: clamp(80px, var(--stable-vh, 1svh) * 10, 120px);
     left: 196px;
   }
 }
@@ -1333,7 +1358,7 @@ p, .acc__info {
 @media screen and (min-width: 960px) {
   .menu__carte-list {
     flex-direction: row;
-    padding-top: clamp(80px, calc(var(--stable-vh, 1svh) * 38), 340px);
+    padding-top: clamp(80px, var(--stable-vh, 1svh) * 38, 340px);
   }
 }
 @media screen and (min-width: 1400px) {
@@ -1818,11 +1843,4 @@ p, .acc__info {
     width: 280px;
     height: 280px;
   }
-}
-.marquee .reserve-trigger {
-  position: absolute;
-  bottom: -calc(var(--stable-vh, 1svh) * 50);
-  left: 0;
-  width: 100%;
-  height: 10px;
 }/*# sourceMappingURL=style.css.map */

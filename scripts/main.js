@@ -39,8 +39,6 @@ class Main {
             new ScrollObserver('.nav-trigger', this.#navAnimation.bind(this), { once: false }),
             new ScrollObserver('.main-title__line', this.#aboutLineAnimation),
             new ScrollObserver('.marquee', this.#marqueeAnimation.bind(this), { once: false }),
-            new ScrollObserver('.menu', this.#reserveON.bind(this), { once: false }),
-            new ScrollObserver('.about', this.#reserveOff.bind(this), { once: false }),
             new ScrollObserver('.menu__descript', this.#menuImgAnimation.bind(this), { rootMargin: "0px 0px -20% 0px"}),
         )
         this.#aboutLineAnimation();
@@ -130,18 +128,6 @@ class Main {
             this.marquee.play();
         } else {
             this.marquee.pause();
-        }
-    }
-
-    #reserveON(el, inview) {
-        if (inview) {
-            this.reserve.classList.add("inview"); 
-        }
-    }
-
-    #reserveOff(el, inview) {
-        if (inview) {
-            this.reserve.classList.remove("inview");
         }
     }
 
