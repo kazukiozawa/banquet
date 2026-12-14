@@ -22,9 +22,21 @@
 // });
 
 const reserve = document.querySelector(".reserve");
+const menu = document.querySelector(".menu");
+const career = document.querySelector(".career");
+
+let trigger;
+
+if (menu) {
+  // menuが存在するとき
+  trigger = menu;
+} else if (career) {
+  // careerが存在するとき
+  trigger = career;
+}
 
 ScrollTrigger.create({
-  trigger: ".menu",
+  trigger: trigger,
   start: "top top",
 
   onUpdate: (self) => {

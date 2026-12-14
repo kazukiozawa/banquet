@@ -1862,4 +1862,67 @@ p, .acc__info {
     width: 280px;
     height: 280px;
   }
+}
+
+.about-bg {
+  height: calc(var(--stable-vh, 1svh) * 145);
+  padding-bottom: calc(var(--stable-vh, 1svh) * 40);
+}
+
+.career {
+  position: relative;
+  width: 100%;
+  background-color: #0c0700;
+  z-index: 20;
+  margin-bottom: calc(var(--stable-vh, 1svh) * 100);
+}
+.career__sticky {
+  height: calc(var(--stable-vh, 1svh) * 100);
+  overflow: hidden;
+}
+.career__list {
+  position: relative;
+  height: 100%;
+}
+.career__item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.career__item:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+.career__bg {
+  position: absolute;
+  inset: 0;
+}
+.career__bg img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.career__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 96px 20px 40px;
+  color: #ffffff;
+}
+.career__title, .career__period, .career__text {
+  color: #ffffff;
+}
+.career__photo {
+  width: min(240px, 60vw);
+  margin-top: 16px;
+}
+.career__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }/*# sourceMappingURL=style.css.map */

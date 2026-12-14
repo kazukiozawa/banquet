@@ -1,4 +1,4 @@
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", () => {
   // スマホのアドレスバーで画面の高さが変わると、ScrollTrigger が位置を
@@ -31,8 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.ticker.lagSmoothing(0);
   }
 
-  // 高さや余白をスクロールに合わせて変えると、ページの長さが変わって上下にガクつく。
-  // この動きは横幅に余裕がある画面だけにする。
   gsap.matchMedia().add("(min-width: 960px)", () => {
     gsap.to(".fv", {
       paddingTop: 0,
