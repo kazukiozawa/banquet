@@ -241,9 +241,16 @@ h5 {
     .header__logo-main {
       // display: block;
       opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
       transform: translate(0);
       transition-delay: 1.6s;
     }
+    
+  }
+
+  &__logo-link {
+    pointer-events: none;
   }
 
   &__logo-main {
@@ -252,12 +259,15 @@ h5 {
     margin-left: 8px;
     width: 44px;
     // display: none;
-    opacity: 0;
     transform: translateY(6%);
-    transition:
+    transition: visibility 0.8s,
     transform 0.8s,
     opacity 0.8s;
     transition-delay: 0.2s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
   }
 
   &__inner {

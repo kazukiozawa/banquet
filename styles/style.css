@@ -372,17 +372,24 @@ h5 {
 }
 .header.triggered .header__logo-main {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   transform: translate(0);
   transition-delay: 1.6s;
+}
+.header__logo-link {
+  pointer-events: none;
 }
 .header__logo-main {
   margin-top: 6px;
   margin-left: 8px;
   width: 44px;
-  opacity: 0;
   transform: translateY(6%);
-  transition: transform 0.8s, opacity 0.8s;
+  transition: visibility 0.8s, transform 0.8s, opacity 0.8s;
   transition-delay: 0.2s;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 .header__inner {
   height: 88px;
@@ -1867,6 +1874,15 @@ p, .acc__info {
 .about-bg {
   height: calc(var(--stable-vh, 1svh) * 145);
   padding-bottom: calc(var(--stable-vh, 1svh) * 40);
+}
+
+.fv-header .header__link {
+  mix-blend-mode: difference;
+  mix-blend-mode: hard-light;
+}
+
+.fv-bg .fv__container {
+  background-image: url("../images/tak-bg.jpg");
 }
 
 .career {

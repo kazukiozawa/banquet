@@ -6,6 +6,27 @@
     padding-bottom: calc(var(--stable-vh, 1svh) * 40);
 }
 
+.fv-header  {
+    .header {
+        &__link {
+            mix-blend-mode: difference;
+            mix-blend-mode: hard-light;
+        }
+
+    }
+}
+
+.fv-bg {
+    // background-color: red;
+    .fv {
+        &__container {
+            background-image: url("../images/tak-bg.jpg");
+        }
+    }
+
+}
+
+
 .career {
     position: relative;
     width: 100%;
