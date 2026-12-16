@@ -18,7 +18,7 @@
 .fv-bg {
   // background-color: red;
   .fv {
-    &__container {
+    &__container::before {
       background-image: url("../images/tak-bg.jpg");
     }
   }
