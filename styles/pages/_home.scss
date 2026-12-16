@@ -1,14 +1,6 @@
 @use "../globals" as *;
 @use "../parts/common" as *;
 
-p {
-  font-size: 15px;
-
-  @include mq(lg) {
-    font-size: 17px;
-  }
-}
-
 .nav-trigger {
   position: absolute;
   top: 0;
@@ -126,7 +118,7 @@ p {
     top: calc(var(--stable-vh, 1svh) * 20);
 
     @include mq(lg) {
-      top: calc(var(--stable-vh, 1svh) * 26);
+      top: calc(var(--stable-vh, 1svh) * 25);
     }
   }
 
@@ -162,6 +154,9 @@ p {
 
     @include mq(md) {
       max-width: 562px;
+    }
+    @include mq(lg) {
+      max-width: 618px;
     }
   }
 
@@ -378,6 +373,7 @@ p {
     @include mq(lg) {
       & .deco-flower {
         width: 506px;
+        // width: 488px;
       }
 
       & .deco-fruit {
@@ -395,11 +391,12 @@ p {
 
     @include mq(xl) {
       & .deco-flower {
-        width: 580px;
+        width: 41vw;
+        max-width: 580px;
       }
 
       & .deco-fruit {
-        width: 440px;
+        max-width: 440px;
         filter: blur(0);
       }
 

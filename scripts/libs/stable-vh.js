@@ -1,6 +1,6 @@
 (function () {
-  var width = window.innerWidth;
-  var lockHeight = function () {
+  let width = window.innerWidth;
+  const lockHeight = function () {
     document.documentElement.style.setProperty(
       "--stable-vh",
       window.innerHeight / 100 + "px"

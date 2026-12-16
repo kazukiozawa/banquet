@@ -203,13 +203,13 @@ a {
 }
 
 p, .acc__info {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
   letter-spacing: 0.05em;
 }
 @media screen and (min-width: 960px) {
   p, .acc__info {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 34px;
   }
 }
@@ -299,7 +299,9 @@ h5 {
 }
 
 .main-title {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   font-size: 40px;
   font-weight: 400;
   font-family: "Roboto Condensed", sans-serif;
@@ -909,15 +911,6 @@ h5 {
   transition: opacity 1s, filter 1s, visibility 0s linear 0s;
 }
 
-p, .acc__info {
-  font-size: 15px;
-}
-@media screen and (min-width: 960px) {
-  p, .acc__info {
-    font-size: 17px;
-  }
-}
-
 .nav-trigger {
   position: absolute;
   top: 0;
@@ -1023,7 +1016,7 @@ p, .acc__info {
 }
 @media screen and (min-width: 960px) {
   .about__sticky {
-    top: calc(var(--stable-vh, 1svh) * 26);
+    top: calc(var(--stable-vh, 1svh) * 25);
   }
 }
 .about__title-wrap {
@@ -1058,6 +1051,11 @@ p, .acc__info {
 @media screen and (min-width: 600px) {
   .about__consept {
     max-width: 562px;
+  }
+}
+@media screen and (min-width: 960px) {
+  .about__consept {
+    max-width: 618px;
   }
 }
 .about__scene {
@@ -1260,10 +1258,11 @@ p, .acc__info {
 }
 @media screen and (min-width: 1280px) {
   .menu__intro .deco-flower {
-    width: 580px;
+    width: 41vw;
+    max-width: 580px;
   }
   .menu__intro .deco-fruit {
-    width: 440px;
+    max-width: 440px;
     filter: blur(0);
   }
   .menu__intro .deco-fish {
@@ -1883,6 +1882,26 @@ p, .acc__info {
 
 .fv-bg .fv__container {
   background-image: url("../images/tak-bg.jpg");
+}
+
+.about-bg .main-title__line {
+  background-image: url("../images/title-line-bg.png");
+  height: 27px;
+  transform: translateY(4px) rotate(-5deg);
+  width: 80%;
+}
+@media screen and (min-width: 960px) {
+  .about-bg .about__sticky {
+    top: calc(var(--stable-vh, 1svh) * 5);
+  }
+}
+@media screen and (min-width: 1400px) {
+  .about-bg .about__sticky {
+    top: calc(var(--stable-vh, 1svh) * 15);
+  }
+}
+.about-bg .about__consept {
+  padding-top: calc(var(--stable-vh, 1svh) * 8);
 }
 
 .career {

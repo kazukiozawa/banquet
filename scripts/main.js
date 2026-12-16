@@ -37,7 +37,7 @@ class Main {
             // new ScrollObserver('.marquee .reserve-trigger', this.#reserveAnimation.bind(this), { rootMargin: "0px 0px 50% 0px",}),
             new ScrollObserver('.footer .reserve-trigger', this.#reserveAnimation.bind(this), { rootMargin: "-12% 0px -12% 0px",}),
             new ScrollObserver('.nav-trigger', this.#navAnimation.bind(this), { once: false }),
-            new ScrollObserver('.main-title__line', this.#aboutLineAnimation),
+            new ScrollObserver('.main-title__line', this.#aboutLineAnimation,{rootMargin: "-15% 0px"}),
             new ScrollObserver('.marquee', this.#marqueeAnimation.bind(this), { once: false }),
             new ScrollObserver('.menu__descript', this.#menuImgAnimation.bind(this), { rootMargin: "0px 0px -20% 0px"}),
         )
