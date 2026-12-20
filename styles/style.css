@@ -1968,6 +1968,7 @@ h5 {
   height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
+  filter: brightness(0.8);
 }
 .career__inner {
   position: relative;
@@ -1975,19 +1976,48 @@ h5 {
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   padding: 96px 20px 40px;
   color: #ffffff;
+}
+@media screen and (min-width: 960px) {
+  .career__inner {
+    flex-direction: row;
+  }
+}
+.career__info {
+  flex: 1;
+}
+.career__content {
+  flex: 1;
 }
 .career__title, .career__period, .career__text {
   color: #ffffff;
 }
-.career__photo {
-  width: min(240px, 60vw);
+.career__image {
   margin-top: 16px;
+  width: min(74vw, 300px);
 }
-.career__photo img {
+@media screen and (min-width: 1400px) {
+  .career__image {
+    width: min(40vw, 400px);
+  }
+}
+.career__image-portrait {
+  width: calc(min(74vw, 300px) * 0.75);
+  aspect-ratio: 3/4;
+}
+@media screen and (min-width: 1400px) {
+  .career__image-portrait {
+    width: calc(min(40vw, 400px) * 0.75);
+  }
+}
+.career__image img {
   display: block;
   width: 100%;
   height: auto;
+}
+.career__location {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }/*# sourceMappingURL=style.css.map */

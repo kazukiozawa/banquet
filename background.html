@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="styles/vendors/css-reset.css" />
   <script src="scripts/libs/stable-vh.js"></script>
   <!-- <link rel="stylesheet" href="styles/vendors/swiper-bundle.min.css" /> -->
-  <link rel="stylesheet" href="styles/style.css?v=7" />
+  <link rel="stylesheet" href="styles/style.css?v=10" />
 
   <script src="scripts/vendors/gsap.min.js" defer></script>
   <script src="scripts/vendors/ScrollTrigger.min.js" defer></script>
@@ -27,7 +27,7 @@
   <!-- <script src="scripts/libs/hero-slider.js" defer></script> -->
 
   <script src="scripts/gsaps/fv-spacing.js?" defer></script>
-  <script src="scripts/gsaps/career-switch.js" defer></script>
+  <script src="scripts/gsaps/career-switch.js?v=6" defer></script>
   <script src="scripts/gsaps/reserve-inview.js" defer></script>
   <script src="scripts/gsaps/marquee.js?v=6" defer></script>
   <script src="scripts/libs/marquee.js" defer></script>
@@ -108,8 +108,8 @@
               </div>
               <p class="about__consept">
                 海上自衛隊での11年間から始まった料理人の道。
-                パリや南仏で多様な食文化と出会い、生産者や料理人たちから学んだ経験は、奄美の豊かな風土と出会うことで新たな形となりました。
-                その歩みをご紹介します。
+                パリや南仏で多様な食文化と出会い、現地で出会った生産者や職人たちから学んだ経験は、奄美の豊かな風土と出会うことで新たな形となりました。
+                安永剛士のその歩みをご紹介します。
               </p>
             </div>
           </div>
@@ -119,17 +119,30 @@
             <div class="career__line"></div>
 
             <ul class="career__list">
-              <li class="career__item">
+              <li class="career__item is-active">
                 <div class="career__bg">
                   <img src="images/career-self-defensed.jpg" alt="">
                 </div>
                 <div class="career__inner">
-                  <div class="career__header">
-                    <h3 class="career__title">Japan Maritime Self-Defense Force</h3>
+                  <div class="career__info">
                     <p class="career__period">2002-2013</p>
+                    <div class="career__location">
+                      <img src="images/pin.png" alt="" class="carrer__location-pin">
+                      <p class="career__location-name">Yokosuka, Japan</p>
+
+                    </div>
                   </div>
-                  <div class="career__body">
-                    <p class="career__text">経歴の説明テキストが入ります。</p>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Japan Maritime Self-Defense Force</h3>
+                      <p class="career__reading">海上自衛隊</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image"></div>
+                      <p class="career__description">海上自衛隊、術科 学校で調理技術に加え、食品衛生、栄養学を学び、給養員として11年間、潜水艇、掃海艇の乗組員の健康と士気を支える食事に従事する。栄養管理に基づく献立作成、調理、食材管理までを一貫して担当。最後の任地では“給養員長”として給食運営全般を統括した。
+                        自衛隊の期間に料理人としての大きな基礎を築いた。
+                      </p>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -139,15 +152,26 @@
                   <img src="images/career-opera.webp" alt="">
                 </div>
                 <div class="career__inner">
-                  <div class="career__header">
+                  <div class="career__info">
                     <p class="career__period">2013-2016</p>
-                    <h3 class="career__title">Restaurant Zen</h3>
+                    <div class="career__location">
+                      <img src="images/pin.png" alt="" class="carrer__location-pin">
+                      <p class="career__location-name">Paris, France</p>
+                    </div>
                   </div>
-                  <div class="career__body">
-                    <p class="career__text">経歴の説明テキストが入ります。</p>
-                    <figure class="career__photo">
-                      <img src="images/career-sub-02.webp" alt="">
-                    </figure>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Restaurant Zen</h3>
+                      <p class="career__reading">レストラン善</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="images/career-opera-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">それまで馴染みのなかったフランス料理を学びたいという探究心から渡仏。初めの3年間は中心部であるパリ1区の日本食レストランに勤務し、食材の仕入れやメニューの考案などに従事する。
+                        語学や調理に励みながら、日本と異なる食材や食文化、食事に対する価値観に触れ、料理人としての視野を広げた。
+                      </p>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -157,15 +181,25 @@
                   <img src="images/career-paris.webp" alt="">
                 </div>
                 <div class="career__inner">
-                  <div class="career__header">
-                    <h3 class="career__title">Hotel Shangre-La Paris</h3>
+                  <div class="career__info">
                     <p class="career__period">2016-2018</p>
+                    <div class="career__location">
+                      <img src="images/pin.png" alt="" class="carrer__location-pin">
+                      <p class="career__location-name">Paris, France</p>
+                    </div>
                   </div>
-                  <div class="career__body">
-                    <p class="career__text">経歴の説明テキストが入ります。</p>
-                    <figure class="career__photo">
-                      <img src="images/career-sub-03.webp" alt="">
-                    </figure>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Hotel Shangre-La Paris</h3>
+                      <p class="career__reading">ホテル シャングリ・ラ パリ</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="images/career-paris-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">パリ16区の五つ星ホテルのバンケット部門のシェフとして勤務。大規模な宴会料理を担当するセクションにおいて多様な国籍の料理に触れながら研鑽を積む。
+                        この経験が、当店の名前である「Banquet」にも込められている。</p>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -175,15 +209,24 @@
                   <img src="images/career-laturbie.webp" alt="">
                 </div>
                 <div class="career__inner">
-                  <div class="career__header">
+                  <div class="career__info">
                     <p class="career__period">2018-2019</p>
-                    <h3 class="career__title">Hostellerie Jerome</h3>
+                    <div class="career__location">
+                      <img src="images/pin.png" alt="" class="carrer__location-pin">
+                      <p class="career__location-name">La Turbie, France</p>
+                    </div>
                   </div>
-                  <div class="career__body">
-                    <p class="career__text">経歴の説明テキストが入ります。</p>
-                    <figure class="career__photo">
-                      <img src="images/career-sub-04.webp" alt="">
-                    </figure>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Hostellerie Jerome</h3>
+                      <p class="career__reading">オステルリー ジェローム</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image">
+                        <img src="images/career-laturbie-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">南仏のミシュラン星付きレストランで研鑽。地元の生産者と向き合う姿勢を学びました。</p>
+                    </div>
                   </div>
                 </div>
               </li>
@@ -193,15 +236,26 @@
                   <img src="images/career-amami.webp" alt="">
                 </div>
                 <div class="career__inner">
-                  <div class="career__header">
+                  <div class="career__info">
                     <p class="career__period">2024</p>
-                    <h3 class="career__title">Amami no Fudo Banquet</h3>
+                    <div class="career__location">
+                      <img src="images/pin.png" alt="" class="carrer__location-pin">
+                      <p class="career__location-name">Amami, Japan</p>
+                    </div>
                   </div>
-                  <div class="career__body">
-                    <p class="career__text">経歴の説明テキストが入ります。</p>
-                    <figure class="career__photo">
-                      <img src="images/career-sub-05.webp" alt="">
-                    </figure>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Amami no Fudo Banquet</h3>
+                      <p class="career__reading">奄美の風土 Banquet</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="images/tak-home.jpg" alt="">
+                      </div>
+                      <p class="career__description">自身の店である当店、奄美の風土 Banquetを開店。豊かな自然に囲まれた暮らしに魅了され、この地に根を下ろすことを決意。
+                        これまで培った経験と技術を生かし、奄美の風土を一皿で表現する料理を追求している。
+                      </p>
+                    </div>
                   </div>
                 </div>
               </li>
