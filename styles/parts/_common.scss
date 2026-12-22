@@ -652,6 +652,12 @@ h5 {
   }
 }
 
-// .mobile__menu-container {
-//   display: none;
-// }
+.is-en {
+  :where(p) {
+    font-size: 16px;
+
+    @include mq(lg){
+      font-size: 17px;
+    }
+  }
+}

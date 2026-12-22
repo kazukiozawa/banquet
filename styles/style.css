@@ -726,6 +726,15 @@ h5 {
   height: 14px;
 }
 
+.is-en :where(p, .acc__info) {
+  font-size: 16px;
+}
+@media screen and (min-width: 960px) {
+  .is-en :where(p, .acc__info) {
+    font-size: 17px;
+  }
+}
+
 .appear.up .item {
   transform: translateY(6px);
 }
@@ -2181,4 +2190,23 @@ h5 {
   width: 12px;
   fill: #ffffff;
   margin-right: 8px;
+}
+
+.is-en .career__inner {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+@media screen and (min-width: 960px) {
+  .is-en .career__description {
+    max-width: 100%;
+  }
+}
+@media screen and (min-width: 1400px) {
+  .is-en .career__description {
+    max-width: 588px;
+  }
+}
+@media screen and (min-width: 960px) {
+  .is-en .career__item-last .career__description {
+    max-width: 588px;
+  }
 }/*# sourceMappingURL=style.css.map */

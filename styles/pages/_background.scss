@@ -1,6 +1,7 @@
 @use "../globals" as *;
 @use "../parts/common" as *;
 
+
 .about-bg {
   height: calc(var(--stable-vh, 1svh) * 145);
   padding-bottom: calc(var(--stable-vh, 1svh) * 40);
@@ -278,9 +279,6 @@
     }
   }
 
-  &__text {
-  }
-
   &__title,
   &__description {
     flex: 0 0 auto;
@@ -352,4 +350,44 @@
       margin-right: 8px;
     }
   }
+}
+
+.is-en {
+  & .career {
+    &__inner{
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+
+    &__description {
+
+      @include mq(lg){
+        max-width: 100%;
+      }
+      @include mq(xxl){
+        max-width: 588px;
+      }
+
+    }
+    
+    &__item-last {
+      .career__description {
+  
+        @include mq(lg){
+          max-width: 588px;
+        }
+      
+      }
+      
+    }
+
+//     &__period {
+//     font-size: 28px;
+
+    
+// }
+
+
+  }
+
 }

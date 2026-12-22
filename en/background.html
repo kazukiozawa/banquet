@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="is-en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="format-detection" content="telephone=no">
+  <title>Banquet / Background</title>
+  <!-- <script src="../scripts/vendors/pace.js"></script> -->
+  <!-- <link rel="stylesheet" href="../styles/loader.css" /> -->
+  <!-- //loaderあとで復活// -->
+  <link rel="icon" href="../images/favicon.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/vendors/css-reset.css" />
+  <script src="../scripts/libs/stable-vh.js"></script>
+  <!-- <link rel="stylesheet" href="../styles/vendors/swiper-bundle.min.css" /> -->
+  <link rel="stylesheet" href="../styles/style.css?v=13" />
+
+  <script src="../scripts/vendors/gsap.min.js" defer></script>
+  <script src="../scripts/vendors/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+
+  <!-- <script src="../scripts/vendors/swiper-bundle.min.js" defer></script> -->
+  <!-- <script src="../scripts/libs/hero-slider.js" defer></script> -->
+
+  <script src="../scripts/gsaps/fv-spacing.js?" defer></script>
+  <script src="../scripts/gsaps/career-switch.js?v=6" defer></script>
+  <script src="../scripts/gsaps/reserve-inview.js" defer></script>
+  <script src="../scripts/gsaps/marquee.js?v=6" defer></script>
+  <script src="../scripts/libs/marquee.js" defer></script>
+  <script src="../scripts/libs/mobile-menu.js" defer></script>
+  <!-- <script src="../scripts/libs/text-animation.js" defer></script> -->
+  <script src="../scripts/libs/scroll.js" defer></script>
+  <script src="../scripts/main.js" defer></script>
+</head>
+
+<body>
+  <div id="global-container">
+    <div class="nav-trigger"></div>
+    <div id="container">
+      <header class="header fv-header">
+        <div class="header__inner">
+          <h1 class="header__logo">
+            <a href="index.html" class="header__link">
+              <img class="header__logo-main" src="../images/logo-img.png" />
+            </a>
+          </h1>
+          <div class="header__right">
+            <nav class="header__nav">
+              <ul class="header__ul">
+                <li class="header__li">
+                  <a href="index.html" class="header__link">ABOUT</a>
+                </li>
+                <li class="header__li">
+                  <a href="index.html" class="header__link header__link-work">MENU</a>
+                </li>
+                <li class="header__li">
+                  <a href="background.html" class="header__link">CHEF</a>
+                </li>
+
+                <li class="header__li">
+                  <a href="index.html" class="header__link">ACCESS</a>
+                </li>
+                <li class="header__li header__lang">
+                  <a href="../background.html" class="header__lang-link">ja</a>
+                  <span>/</span>
+                  <a href="background.html" class="header__lang-link is-active">EN</a>
+                </li>
+              </ul>
+            </nav>
+            <div class="header__btn-wrap">
+              <a class="btn btn-reverse header__btn-reserve" id="reserve-btn">
+                RESERVATION
+              </a>
+              <div class="btn mobile-menu__btn" id="menu-btn">
+                <div class="borders-wrap">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="main">
+        <section class="fv fv-bg">
+          <img class="fv__logo" src="../images/logo-main.png" />
+          <div class="fv__container">
+            <div class="fv__title-wrap">
+              <h1 class="fv__title">
+                Flavors of Amami<br />you have yet to discover.
+              </h1>
+            </div>
+          </div>
+        </section>
+        <section class="about about-bg">
+          <div class="about__intro">
+            <div class="about__sticky">
+              <div class="about__title-wrap">
+                <h2 class="main-title">
+                  background
+                  <span class="main-title__line"></span>
+                </h2>
+              </div>
+              <p class="about__consept">
+                His path as a cook began with 11 years in the Japan Maritime Self-Defense Force.
+                Encounters with diverse food cultures in Paris and southern France, and with the producers and artisans he met there, took new form when he met Amami’s rich land.
+                Here is the journey of Takeshi Yasunaga.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="career">
+          <div class="career__sticky">
+            <div class="career__line"></div>
+
+            <ul class="career__list">
+              <li class="career__item is-active career__item-first">
+                <div class="career__bg">
+                  <img src="../images/career-self-defensed.jpg" alt="">
+                </div>
+                <div class="career__inner career__inner-reverse">
+                  <div class="career__info">
+                    <p class="career__period">2002-2013</p>
+                    <div class="career__location">
+                      <svg class="career__location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 15" fill="white">
+                        <path
+                          d="M6 0C2.7 0 0 2.7 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <p class="career__location-name">Yokosuka, Japan</p>
+
+                    </div>
+                  </div>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Japan Maritime Self-Defense Force</h3>
+                      <p class="career__reading">海上自衛隊</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image"></div>
+                      <p class="career__description">At the Japan Maritime Self-Defense Force technical school, he studied cooking as well as food hygiene and nutrition. For 11 years as a supply specialist, he prepared meals that supported the health and morale of crews on submarines and minesweepers, handling menu planning based on nutrition, cooking, and ingredient management. In his last posting he oversaw all food service as chief supply specialist.
+                        Those years laid the foundation of his career as a cook.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="career__item career__item--reverse">
+                <div class="career__bg">
+                  <img src="../images/career-opera.webp" alt="">
+                </div>
+                <div class="career__inner">
+                  <div class="career__info">
+                    <p class="career__period">2013-2016</p>
+                    <div class="career__location">
+                      <svg class="career__location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 15" fill="white">
+                        <path
+                          d="M6 0C2.7 0 0 2.7 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <p class="career__location-name">Paris, France</p>
+                    </div>
+                  </div>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Restaurant Zen</h3>
+                      <p class="career__reading">レストラン善</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="../images/career-opera-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">
+                        Driven by a wish to learn French cuisine, which was still unfamiliar to him, he moved to France. For the first three years he worked at a Japanese restaurant in Paris’s 1st arrondissement, handling ingredient sourcing and menu development.
+                        While studying language and cooking, he encountered ingredients, food culture, and dining values different from Japan, and broadened his view as a cook.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="career__item">
+                <div class="career__bg">
+                  <img src="../images/career-paris.webp" alt="">
+                </div>
+                <div class="career__inner career__inner-reverse">
+                  <div class="career__info">
+                    <p class="career__period">2016-2018</p>
+                    <div class="career__location">
+                      <svg class="career__location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 15" fill="white">
+                        <path
+                          d="M6 0C2.7 0 0 2.7 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <p class="career__location-name">Paris, France</p>
+                    </div>
+                  </div>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Hotel Shangre-La Paris</h3>
+                      <p class="career__reading">ホテル シャングリ・ラ パリ</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="../images/career-paris-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">
+                        He worked as a chef in the banquet department of a five-star hotel in Paris’s 16th arrondissement. In a section responsible for large-scale banquet cooking, he refined his skills while working with cuisines of many nationalities.
+                        That experience is also reflected in the restaurant’s name, Banquet.</p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="career__item career__item--reverse">
+                <div class="career__bg">
+                  <img src="../images/career-laturbie.webp" alt="">
+                </div>
+                <div class="career__inner">
+                  <div class="career__info">
+                    <p class="career__period">2018-2019</p>
+                    <div class="career__location">
+                      <svg class="career__location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 15" fill="white">
+                        <path
+                          d="M6 0C2.7 0 0 2.7 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <p class="career__location-name">La Turbie, France</p>
+                    </div>
+                  </div>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Hostellerie Jerome</h3>
+                      <p class="career__reading">オステルリー ジェローム</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image">
+                        <img src="../images/career-laturbie-chef.webp" alt="">
+                      </div>
+                      <p class="career__description">
+                        He moved to a small village in southern France and worked for a year and a half at Bruno Cirino’s two-Michelin-star restaurant. Like Amami Oshima, the south of France is rich in seafood, with a Mediterranean food culture centered on fish and shellfish. He learned southern French cooking with approachable flavors that also resonate with Japanese food culture.
+                        Cirino’s philosophy of drawing out the natural character of ingredients and cooking in harmony with them deeply influenced him, and it lives on in the way he works with Amami ingredients today.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <li class="career__item career__item-last">
+                <div class="career__bg">
+                  <img src="../images/career-amami.webp" alt="">
+                </div>
+                <div class="career__inner">
+                  <div class="career__info">
+                    <p class="career__period">2024-</p>
+                    <div class="career__location">
+                      <svg class="career__location-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 15" fill="white">
+                        <path
+                          d="M6 0C2.7 0 0 2.7 0 6c0 4.5 6 9 6 9s6-4.5 6-9c0-3.3-2.7-6-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z" />
+                      </svg>
+                      <p class="career__location-name">Amami, Japan</p>
+                    </div>
+                  </div>
+                  <div class="career__content">
+                    <div class="career__title">
+                      <h3 class="career__restaurant">Amami no Fudo Banquet</h3>
+                      <p class="career__reading">奄美の風土 Banquet</p>
+                    </div>
+                    <div class="career__body">
+                      <div class="career__image career__image-portrait">
+                        <img src="../images/tak-home.jpg" alt="">
+                      </div>
+                      <p class="career__description">He opened his own restaurant, Amami no Fuudo Banquet. Drawn to a life surrounded by rich nature, he decided to put down roots here.
+                        Using the experience and skill he has built, he continues to pursue cooking that expresses the land of Amami.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="reserve">
+          <div class="reserve__inner">
+            <img src="../images/paper-bg.webp" alt="" class="reserve__papertest" />
+            <h2 class="main-title">
+              reservation
+              <span class="main-title__line"></span>
+            </h2>
+            <p class="reserve__discript">
+              Reservations are accepted by phone.<br />
+              Please feel free to contact us.
+            </p>
+            <div class="reserve__tel">
+              <div class="reserve__tel-header">
+                <svg class="reserve__tel-img" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="#fff" stroke="none">
+                  <path
+                    d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                </svg>
+                <p class="reserve__tel-num">080-1732-1010</p>
+              </div>
+              <p class="reserve__tel-hours">Hours: 11:00–22:00</p>
+
+              <a href="" class="btn btn-reverse reserve__tel-btn">
+                <svg class="reserve__tel-btn-img" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                  viewBox="0 0 24 24" fill="#fff" stroke="none">
+                  <path
+                    d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+                </svg>
+                Call Now →
+              </a>
+            </div>
+            <div class="reserve__sns">
+              <p class="reserve__sns-discript">
+                Reservations are also accepted via Instagram DM.
+              </p>
+              <a href="" class="btn reserve__sns-btn">
+                <svg class="reserve__sns-btn-img" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <title>Instagram</title>
+                  <path
+                    d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+                </svg>
+                INSTAGRAM →
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="reserve-trigger"></div>
+        <div class="footer__inner">
+          <div class="footer__top">
+            <div class="footer__logo">
+              <img class="footer__logo-img" src="../images/logo-white.png" alt="" />
+            </div>
+
+            <nav class="footer__nav">
+              <ul class="footer__ul">
+                <li class="footer__li">
+                  <a href="background.html" class="footer__link">ABOUT</a>
+                </li>
+                <li class="footer__li">
+                  <a href="background.html" class="footer__link footer__link-work">MENU</a>
+                </li>
+                <li class="footer__li">
+                  <a href="index.html" class="footer__link">CHEF</a>
+                </li>
+
+                <li class="footer__li">
+                  <a href="index.html" class="footer__link">ACCESS</a>
+                </li>
+                <li class="footer__li">
+                  <a href="index.html" class="footer__link">instagram</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <div class="footer__bottom">
+            <p>11-32 Yanagi-machi, Naze, Amami City, Kagoshima 894-0032</p>
+            <p>Tel 080-1732-1010</p>
+          </div>
+          <div class="footer__copy-wrap">
+            <small>
+              <p class="footer__copy">&copy;Amami no Fuudo Banquet.</p>
+            </small>
+          </div>
+        </div>
+        <a href="#top" class="btn btn-reverse footer__btn">
+          <span class="footer__topbtn-str">TOP ↑</span>
+          <span class="footer__topbtn-arrow bent-arrow"></span>
+        </a>
+      </footer>
+    </div>
+    <div id="mobile-menu">
+      <div class="mobile-menu__btn-wrap">
+        <div class="btn mobile-menu__btn" id="close-btn">
+          <div class="borders-wrap">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+      </div>
+      <a href="index.html" class="mobile-menu__logo-link">
+        <img class="mobile-menu__logo" src="../images/logo-main.png" />
+      </a>
+      <nav class="mobile-menu__nav">
+        <ul class="mobile-menu__list">
+          <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link">ABOUT</a>
+          </li>
+          <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link mobile-menu__link-work">MENU</a>
+          </li>
+          <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link">CHEF</a>
+          </li>
+
+          <li class="mobile-menu__item">
+            <a href="index.html" class="mobile-menu__link">ACCESS</a>
+          </li>
+          <li class="mobile-menu__item mobile-menu__lang">
+            <a href="../background.html" class="mobile-menu__lang-link">jp</a>
+            <span>/</span>
+            <a href="background.html" class="mobile-menu__lang-link is-active">EN</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-menu__contact">
+        <p class="mobile-menu__contact-label">RESERVATION &amp; CONTACT</p>
+        <a href="" class="btn btn-reverse reserve__tel-btn">
+          <svg class="reserve__tel-btn-img" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24" fill="#fff" stroke="none">
+            <path
+              d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+          </svg>
+          080 - 1732 - 1010→
+        </a>
+        <a href="" class="btn reserve__sns-btn">
+          <svg class="reserve__sns-btn-img" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <title>Instagram DM</title>
+            <path
+              d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+          </svg>
+          INSTAGRAM →
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+</body>
+
+</html>
