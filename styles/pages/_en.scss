@@ -1,0 +1,11 @@
+@use "../globals" as *;
+
+:where(.is-en) {
+  p {
+    font-size: 16px;
+
+    @include mq(lg) {
+      font-size: 18px;
+    }
+  }
+}

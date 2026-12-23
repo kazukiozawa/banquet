@@ -8,6 +8,24 @@ html:focus-within {
   scroll-behavior: auto;
 }
 
+// #about,
+// #menu,
+// #chef,
+// #access,
+// #reserve {
+//   scroll-margin-top: $headerHeight;
+// }
+
+// @include mq(lg) {
+//   #about,
+//   #menu,
+//   #chef,
+//   #access,
+//   #reserve {
+//     scroll-margin-top: $headerHeightLg;
+//   }
+// }
+
 body {
   font-family: "Zen Maru Gothic", sans-serif;
   text-decoration: none;
@@ -649,15 +667,5 @@ h5 {
     left: 0;
     width: 100%;
     height: 14px;
-  }
-}
-
-.is-en {
-  :where(p) {
-    font-size: 16px;
-
-    @include mq(lg){
-      font-size: 17px;
-    }
   }
 }

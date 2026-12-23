@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="styles/vendors/css-reset.css" />
   <script src="scripts/libs/stable-vh.js"></script>
   <!-- <link rel="stylesheet" href="styles/vendors/swiper-bundle.min.css" /> -->
-  <link rel="stylesheet" href="styles/style.css?v=7" />
+  <link rel="stylesheet" href="styles/style.css?v=8" />
 
   <script src="scripts/vendors/gsap.min.js" defer></script>
   <script src="scripts/vendors/SplitText.min.js" defer></script>
@@ -37,18 +37,19 @@
   <script src="scripts/gsaps/g_about.js" defer></script>
   <script src="scripts/gsaps/descrpt-imgs.js" defer></script>
   <script src="scripts/gsaps/menu-yScroll.js" defer></script>
-  <script src="scripts/gsaps/fv-spacing.js?v=7" defer></script>
+  <script src="scripts/gsaps/fv-spacing.js?v=8" defer></script>
   <script src="scripts/gsaps/reserve-inview.js" defer></script>
   <script src="scripts/gsaps/marquee.js?v=6" defer></script>
+  <script src="scripts/gsaps/scroll-navigation.js?v=4" defer></script>
   <script src="scripts/libs/marquee.js" defer></script>
-  <script src="scripts/libs/mobile-menu.js" defer></script>
+  <script src="scripts/libs/mobile-menu.js?v=2" defer></script>
   <!-- <script src="scripts/libs/text-animation.js" defer></script> -->
   <script src="scripts/libs/scroll.js" defer></script>
   <script src="scripts/libs/map-pointer.js" defer></script>
   <script src="scripts/main.js" defer></script>
 </head>
 
-<body>
+<body id="top">
   <div id="global-container">
     <div class="nav-trigger"></div>
     <div id="container">
@@ -63,17 +64,17 @@
             <nav class="header__nav">
               <ul class="header__ul">
                 <li class="header__li">
-                  <a href="index.html" class="header__link">ABOUT</a>
+                  <a href="#about" class="header__link">ABOUT</a>
                 </li>
                 <li class="header__li">
-                  <a href="index.html" class="header__link header__link-work">MENU</a>
+                  <a href="#menu" class="header__link header__link-work">MENU</a>
                 </li>
                 <li class="header__li">
                   <a href="background.html" class="header__link">CHEF</a>
                 </li>
 
                 <li class="header__li">
-                  <a href="index.html" class="header__link">ACCESS</a>
+                  <a href="#access" class="header__link">ACCESS</a>
                 </li>
                 <li class="header__li header__lang">
                   <a href="index.html" class="header__lang-link is-active">JP</a>
@@ -83,7 +84,7 @@
               </ul>
             </nav>
             <div class="header__btn-wrap">
-              <a class="btn btn-reverse header__btn-reserve" id="reserve-btn">
+              <a href="#reserve" class="btn btn-reverse header__btn-reserve" id="reserve-btn">
                 RESERVATION
               </a>
               <div class="btn mobile-menu__btn" id="menu-btn">
@@ -108,7 +109,7 @@
             </div>
           </div>
         </section>
-        <section class="about">
+        <section class="about" id="about">
           <div class="about__intro">
             <div class="about__sticky">
               <div class="about__title-wrap">
@@ -151,7 +152,7 @@
           </div>
         </section>
 
-        <section class="menu">
+        <section class="menu" id="menu">
           <div class="menu__intro">
             <img src="images/passion_edit.png" alt="" class="menu__img deco-fruit" aria-hidden="true" loading="lazy" />
             <img src="images/gettou.webp" alt="" class="menu__img deco-flower" aria-hidden="true" loading="lazy" />
@@ -281,7 +282,7 @@
             </div>
           </div>
         </section>
-        <section class="chef">
+        <section class="chef" id="chef">
           <div class="chef__title-wrap">
             <h2 class="main-title">
               chef
@@ -305,7 +306,7 @@
             </div>
           </div>
         </section>
-        <section class="acc">
+        <section class="acc" id="access">
           <div class="acc__title-wrap">
             <h2 class="main-title">
               access
@@ -401,6 +402,7 @@
             </div> -->
           </div>
           <div class="reserve-trigger"></div>
+          <div id="reserve" class="reserve-anchor" aria-hidden="true"></div>
         </section>
 
         <section class="reserve">
@@ -438,7 +440,7 @@
               <p class="reserve__sns-discript">
                 InstagramのDMからもご予約を承ります。
               </p>
-              <a href="" class="btn reserve__sns-btn">
+              <a href="https://ig.me/m/banquet_terroir" target="_blank" rel="noopener noreferrer" class="btn reserve__sns-btn">
                 <svg class="reserve__sns-btn-img" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <title>Instagram</title>
                   <path
@@ -461,20 +463,20 @@
             <nav class="footer__nav">
               <ul class="footer__ul">
                 <li class="footer__li">
-                  <a href="background.html" class="footer__link">ABOUT</a>
+                  <a href="#about" class="footer__link">ABOUT</a>
                 </li>
                 <li class="footer__li">
-                  <a href="background.html" class="footer__link footer__link-work">MENU</a>
+                  <a href="#menu" class="footer__link footer__link-work">MENU</a>
                 </li>
                 <li class="footer__li">
-                  <a href="index.html" class="footer__link">CHEF</a>
+                  <a href="background.html" class="footer__link">CHEF</a>
                 </li>
 
                 <li class="footer__li">
-                  <a href="index.html" class="footer__link">ACCESS</a>
+                  <a href="#access" class="footer__link">ACCESS</a>
                 </li>
                 <li class="footer__li">
-                  <a href="index.html" class="footer__link">instagram</a>
+                  <a href="https://www.instagram.com/banquet_terroir/" target="_blank" rel="noopener noreferrer" class="footer__link">instagram</a>
                 </li>
               </ul>
             </nav>
@@ -512,17 +514,17 @@
       <nav class="mobile-menu__nav">
         <ul class="mobile-menu__list">
           <li class="mobile-menu__item">
-            <a href="index.html" class="mobile-menu__link">ABOUT</a>
+            <a href="#about" class="mobile-menu__link">ABOUT</a>
           </li>
           <li class="mobile-menu__item">
-            <a href="index.html" class="mobile-menu__link mobile-menu__link-work">MENU</a>
+            <a href="#menu" class="mobile-menu__link mobile-menu__link-work">MENU</a>
           </li>
           <li class="mobile-menu__item">
             <a href="background.html" class="mobile-menu__link">CHEF</a>
           </li>
 
           <li class="mobile-menu__item">  
-            <a href="index.html" class="mobile-menu__link">ACCESS</a>
+            <a href="#access" class="mobile-menu__link">ACCESS</a>
           </li>
           <li class="mobile-menu__item mobile-menu__lang">
             <a href="index.html" class="mobile-menu__lang-link is-active">JP</a>
@@ -541,7 +543,7 @@
           </svg>
           080 - 1732 - 1010→
         </a>
-        <a href="" class="btn reserve__sns-btn">
+        <a href="https://ig.me/m/banquet_terroir" target="_blank" rel="noopener noreferrer" class="btn reserve__sns-btn">
           <svg class="reserve__sns-btn-img" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <title>Instagram DM</title>
             <path

@@ -26,6 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // タッチ操作ではブラウザ標準のスクロールを使う。Lenis を重ねると指と位置がずれる。
   if (!isTouch && !reduceMotion && typeof Lenis !== "undefined") {
     const lenis = new Lenis();
+    // CDN の lenis.min.js は window.lenis に { version } を置く。
+    // クリック側から scrollTo できるよう、実体をここに載せる。
+    window.lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
