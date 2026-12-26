@@ -28,7 +28,6 @@ class MobileMenu {
     const closeMenu = this._remove.bind(this);
     document.querySelectorAll(".mobile-menu__link, .mobile-menu__lang-link, .mobile-menu__logo-link").forEach((link) => {
       link.addEventListener("click", closeMenu);
-      link.addEventListener("touchstart", closeMenu, { passive: true });
     });
   }
   
