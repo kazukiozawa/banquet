@@ -1816,14 +1816,6 @@ h5 {
   padding-bottom: 48px;
   margin-bottom: calc(var(--stable-vh, 1svh) * 100);
 }
-.reserve-anchor {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
 @media screen and (min-width: 960px) {
   .marquee {
     padding-bottom: 80px;
@@ -2036,13 +2028,19 @@ h5 {
   display: flex;
   flex-direction: column;
   max-height: 740px;
-  padding: 96px 20px 40px;
+  padding: 96px 20px 10px;
   color: #ffffff;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
 }
 @media screen and (min-width: 480px) {
   .career__inner {
     padding-inline: 40px;
+    padding-bottom: 20px;
+  }
+}
+@media screen and (min-width: 600px) {
+  .career__inner {
+    padding-bottom: 40px;
   }
 }
 @media screen and (min-width: 960px) {
@@ -2153,8 +2151,13 @@ h5 {
   flex-direction: column;
   flex: 1 1 auto;
   min-height: 0;
-  gap: 24px;
+  gap: 10px;
   justify-content: space-between;
+}
+@media screen and (min-width: 600px) {
+  .career__body {
+    gap: 24px;
+  }
 }
 @media screen and (min-width: 960px) {
   .career__body {
